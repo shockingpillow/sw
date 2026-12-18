@@ -1,0 +1,28 @@
+{
+  "header": {
+    "logo": "SW",
+    "close": "×"
+  },
+  "titles": {
+    "home": "setting",
+    "work": "pillows",
+    "manifesto": "manifesto",
+    "thoughts": "thoughts",
+    "index": "index",
+    "contact": "contact"
+  },
+  "footer": {
+    "work": "pillows",
+    "manifesto": "manifesto",
+    "thoughts": "thoughts",
+    "index": "index",
+    "contact": "contact",
+    "to_top": "TO TOP"
+  },
+  "contact_button": "submit your project",
+  "submit": {
+    "email_placeholder": "Your e - mail",
+    "go_button": "Of we go!",
+    "drop_text": "Drag and drop your project"
+  }
+}

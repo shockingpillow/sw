@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Διαχείριση — 0.236</title>
+<style>
+  :root { --ink:#0a0a0a; --red:#e8382f; --line:#e4e4e4; --soft:#f6f6f6; --mut:#777; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; }
+  header { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:24px; padding:14px 28px; background:#fff; border-bottom:1px solid var(--line); }
+  header b { font-size:18px; }
+  nav { display:flex; gap:4px; flex-wrap:wrap; }
+  nav button { border:0; background:none; padding:8px 12px; border-radius:6px; cursor:pointer; font:inherit; color:var(--mut); }
+  nav button.on { background:var(--ink); color:#fff; }
+  .sp { flex:1; }
+  a.site { color:var(--ink); }
+  #status { font-size:13px; color:var(--mut); min-width:150px; text-align:right; }
+  #status.dirty { color:var(--red); }
+  .btn { border:1px solid var(--ink); background:var(--ink); color:#fff; border-radius:6px; padding:8px 16px; cursor:pointer; font:inherit; }
+  .btn:disabled { opacity:.35; cursor:default; }
+  .btn.ghost { background:#fff; color:var(--ink); }
+  .btn.small { padding:4px 10px; font-size:13px; }
+  .btn.danger { border-color:var(--red); background:#fff; color:var(--red); }
+  main { max-width:960px; margin:0 auto; padding:28px 28px 120px; }
+  h2 { margin:0 0 4px; font-size:22px; }
+  .hint { color:var(--mut); font-size:13px; margin:0 0 20px; }
+  .card { border:1px solid var(--line); border-radius:10px; margin:0 0 12px; background:#fff; }
+  .card > summary { list-style:none; cursor:pointer; padding:14px 18px; display:flex; gap:12px; align-items:center; }
+  .card > summary::-webkit-details-marker { display:none; }
+  .card > summary .t { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .card[open] > summary { border-bottom:1px solid var(--line); }
+  .card .body { padding:18px; }
+  .num { font-variant-numeric:tabular-nums; color:var(--mut); min-width:48px; }
+  .f { display:block; margin:0 0 18px; }
+  .f > span, .flabel { display:block; font-size:13px; color:var(--mut); margin:0 0 6px; }
+  input[type=text] { width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  input[type=text]:focus, .rt:focus { outline:2px solid var(--ink); outline-offset:-1px; }
+  .rtbar { display:flex; gap:4px; margin:0 0 4px; }
+  .rtbar button { border:1px solid var(--line); background:#fff; border-radius:5px; padding:3px 9px; cursor:pointer; font:inherit; font-size:13px; }
+  .rt { min-height:44px; padding:9px 11px; border:1px solid var(--line); border-radius:6px; }
+  .rt p { margin:0 0 .6em; } .rt p:last-child { margin:0; }
+  .rt a { color:var(--red); }
+  .imgs { display:flex; flex-wrap:wrap; gap:10px; }
+  .img { width:140px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--soft); }
+  .img .pic { height:110px; display:flex; align-items:center; justify-content:center; background:repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0/16px 16px; }
+  .img .pic img { max-width:100%; max-height:100%; object-fit:contain; }
+  .img .nm { font-size:11px; color:var(--mut); padding:4px 6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .img .act { display:flex; gap:2px; padding:0 4px 6px; }
+  .img .act button { flex:1; border:1px solid var(--line); background:#fff; border-radius:4px; cursor:pointer; font-size:12px; padding:2px 0; }
+  .add { width:140px; min-height:150px; border:1px dashed #bbb; border-radius:8px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--mut); background:#fff; font:inherit; }
+  .row { display:flex; gap:8px; align-items:center; margin:0 0 8px; }
+  .row input { flex:1; }
+  .tools { display:flex; gap:6px; margin-left:auto; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+  fieldset { border:1px solid var(--line); border-radius:10px; padding:16px 18px 2px; margin:0 0 16px; }
+  legend { padding:0 6px; font-weight:600; }
+  /* picker */
+  #pick { position:fixed; inset:0; background:rgba(10,10,10,.45); display:none; z-index:10; }
+  #pick.on { display:flex; align-items:center; justify-content:center; }
+  #pick .box { background:#fff; border-radius:12px; width:min(900px, 94vw); max-height:86vh; display:flex; flex-direction:column; }
+  #pick .top { display:flex; gap:12px; align-items:center; padding:14px 18px; border-bottom:1px solid var(--line); }
+  #pick .list { overflow:auto; padding:18px; display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:10px; }
+  #pick .list .img { width:auto; cursor:pointer; }
+  #pick .list .img:hover { outline:2px solid var(--ink); }
+  #drop { border:1px dashed #bbb; border-radius:8px; padding:10px 14px; color:var(--mut); flex:1; text-align:center; cursor:pointer; }
+  #drop.over { border-color:var(--ink); color:var(--ink); }
+  #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 18px; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  #toast.on { opacity:1; }
+</style>
+</head>
+<body>
+<header>
+  <b id="brand">SW</b>
+  <nav id="tabs"></nav>
+  <span class="sp"></span>
+  <a class="site" href="/" target="_blank">Άνοιγμα site ↗</a>
+  <span id="status">Χωρίς αλλαγές</span>
+  <button class="btn" id="save" disabled>Αποθήκευση</button>
+</header>
+<main id="main"></main>
+
+<div id="pick"><div class="box">
+  <div class="top">
+    <b>Διάλεξε εικόνα</b>
+    <label id="drop">Σύρε εδώ μια εικόνα ή κάνε κλικ για ανέβασμα<input type="file" accept="image/*" hidden multiple></label>
+    <button class="btn ghost small" id="pickClose">Κλείσιμο</button>
+  </div>
+  <div class="list"></div>
+</div></div>
+<div id="toast"></div>
+
+<script>
+(() => {
+  const SECTIONS = [
+    ['projects', 'Projects'], ['home', 'Αρχική'], ['manifesto', 'Manifesto'], ['thoughts', 'Thoughts'], ['general', 'Γενικά']
+  ];
+  let D = {}, dirty = new Set(), tab = 'projects', assets = [];
+  const $ = (s, el = document) => el.querySelector(s);
+  const h = (tag, attrs = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (k === 'html') e.innerHTML = v;
+      else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+    }
+    kids.flat().forEach(k => k != null && e.append(k.nodeType ? k : document.createTextNode(k)));
+    return e;
+  };
+  const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent.trim(); };
+  const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2200); };
+
+  const mark = () => {
+    dirty.add(tab);
+    $('#status').textContent = 'Μη αποθηκευμένες αλλαγές';
+    $('#status').classList.add('dirty');
+    $('#save').disabled = false;
+  };
+  window.addEventListener('beforeunload', e => { if (dirty.size) { e.preventDefault(); e.returnValue = ''; } });
+
+  async function save() {
+    $('#save').disabled = true;
+    try {
+      for (const name of dirty) {
+        const r = await fetch('/api/save/' + name, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(D[name]) });
+        if (!r.ok) throw new Error((await r.json()).error || r.status);
+      }
+      dirty.clear();
+      $('#status').textContent = 'Αποθηκεύτηκε ✓';
+      $('#status').classList.remove('dirty');
+      toast('Αποθηκεύτηκε. Κάνε refresh στο site για να το δεις.');
+    } catch (e) {
+      $('#save').disabled = false;
+      alert('Δεν αποθηκεύτηκε: ' + e.message + '\nΒεβαιώσου ότι το παράθυρο του admin.py είναι ακόμα ανοιχτό.');
+    }
+  }
+  $('#save').onclick = save;
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (dirty.size) save(); } });
+
+  /* ---------- field builders ---------- */
+  const text = (label, obj, key, onInput) => h('label', { class: 'f' }, h('span', {}, label),
+    h('input', { type: 'text', value: obj[key] ?? '', oninput: e => { obj[key] = e.target.value; mark(); onInput && onInput(); } }));
+
+  function colorField(label, obj, key) {
+    const ok = v => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v);
+    const full = v => v.length === 4 ? '#' + [...v.slice(1)].map(c => c + c).join('') : v;
+    if (!ok(obj[key] || '')) obj[key] = '#0a0a0a';
+    const txt = h('input', { type: 'text', value: obj[key], style: 'width:120px;font-family:monospace' });
+    const pick = h('input', { type: 'color', value: full(obj[key]), style: 'width:44px;height:38px;padding:2px;border:1px solid #e4e4e4;border-radius:6px;background:#fff;cursor:pointer' });
+    const set = v => { obj[key] = v.toLowerCase(); mark(); };
+    pick.addEventListener('input', () => { txt.value = pick.value; set(pick.value); txt.style.borderColor = ''; });
+    txt.addEventListener('input', () => { const v = txt.value.trim(); if (ok(v)) { pick.value = full(v); set(v); txt.style.borderColor = ''; } else txt.style.borderColor = '#e8382f'; });
+    return h('div', { class: 'f' }, h('span', { class: 'flabel' }, label),
+      h('div', { style: 'display:flex;gap:8px;align-items:center' }, pick, txt,
+        h('button', { class: 'btn ghost small', onclick: () => { txt.value = '#0a0a0a'; pick.value = '#0a0a0a'; set('#0a0a0a'); } }, 'Επαναφορά (#0a0a0a)')));
+  }
+
+  function rich(label, obj, key, onInput) {
+    const ed = h('div', { class: 'rt', contenteditable: 'true', html: obj[key] || '' });
+    const sync = () => {
+      let html = ed.innerHTML.replace(/<div>/g, '<p>').replace(/<\/div>/g, '</p>').replace(/&nbsp;/g, ' ').trim();
+      if (html && !/^<p[\s>]/.test(html)) html = '<p>' + html + '</p>';
+      obj[key] = html; mark(); onInput && onInput();
+    };
+    ed.addEventListener('input', sync);
+    ed.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+    const cmd = (c, v) => e => { e.preventDefault(); ed.focus(); document.execCommand(c, false, v); sync(); };
+    const link = e => {
+      e.preventDefault();
+      const url = prompt('Διεύθυνση link (https://…):', 'https://');
+      if (!url || url === 'https://') return;
+      ed.focus(); document.execCommand('createLink', false, url);
+      ed.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+      sync();
+    };
+    return h('div', { class: 'f' }, h('span', { class: 'flabel' }, label),
+      h('div', { class: 'rtbar' },
+        h('button', { onmousedown: cmd('bold'), title: 'Έντονα' }, h('b', {}, 'B')),
+        h('button', { onmousedown: cmd('italic'), title: 'Πλάγια' }, h('i', {}, 'I')),
+        h('button', { onmousedown: link }, 'Link'),
+        h('button', { onmousedown: cmd('unlink') }, 'Αφαίρεση link'),
+        h('button', { onmousedown: cmd('insertLineBreak'), title: 'Αλλαγή γραμμής μέσα στην ίδια παράγραφο' }, '↵ Αλλαγή γραμμής')),
+      ed);
+  }
+
+  const thumb = (src, actions) => h('div', { class: 'img' },
+    h('div', { class: 'pic' }, src ? h('img', { src: '/' + src.replace(/^\/+/, ''), loading: 'lazy' }) : '—'),
+    h('div', { class: 'nm', title: src || '' }, (src || 'καμία').split('/').pop()),
+    actions ? h('div', { class: 'act' }, actions) : null);
+
+  function image(label, obj, key) {
+    const wrap = h('div', { class: 'f' });
+    const draw = () => {
+      wrap.replaceChildren(h('span', { class: 'flabel' }, label),
+        h('div', { class: 'imgs' }, thumb(obj[key], [h('button', { onclick: () => pick(p => { obj[key] = p; mark(); draw(); }) }, 'Αλλαγή')])));
+    };
+    draw();
+    return wrap;
+  }
+
+  /* photos: { image, crop } — crop = the part that tablet and mobile keep when they cut a non-square photo to a square */
+  function imageList(label, obj, key) {
+    const wrap = h('div', { class: 'f' });
+    const norm = v => typeof v === 'string' ? { image: v, crop: '50% 50%' } : { image: (v && v.image) || '', crop: (v && v.crop) || '50% 50%' };
+    const draw = () => {
+      const arr = obj[key] = (obj[key] || []).map(norm);
+      const move = (i, d) => () => { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; mark(); draw(); };
+      const setPhoto = (i, p) => { arr[i] = { image: p, crop: '50% 50%' }; mark(); draw(); askCrop(arr[i], true); };
+      wrap.replaceChildren(h('span', { class: 'flabel' }, label),
+        h('p', { class: 'hint', style: 'margin:-2px 0 10px' }, 'Οι φωτογραφίες που δεν είναι τετράγωνες (π.χ. 3:2) κόβονται σε τετράγωνο σε tablet και mobile. Με το «Crop» διαλέγεις ποιο κομμάτι φαίνεται.'),
+        h('div', { class: 'imgs' },
+          arr.map((ph, i) => {
+            const t = thumb(ph.image, [
+              h('button', { onclick: move(i, -1), title: 'Πιο νωρίς' }, '←'),
+              h('button', { onclick: () => pick(p => setPhoto(i, p)) }, 'Αλλαγή'),
+              h('button', { onclick: () => askCrop(ph, false) }, 'Crop'),
+              h('button', { onclick: move(i, 1), title: 'Πιο αργά' }, '→'),
+              h('button', { onclick: () => { arr.splice(i, 1); mark(); draw(); }, title: 'Αφαίρεση' }, '×')
+            ]);
+            const im = t.querySelector('.pic img');
+            if (im) { im.style.cssText = 'width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:' + ph.crop; t.querySelector('.pic').title = 'Έτσι κόβεται σε tablet και mobile'; }
+            return t;
+          }),
+          h('button', { class: 'add', onclick: () => pick(p => { arr.push({ image: p, crop: '50% 50%' }); mark(); draw(); askCrop(arr[arr.length - 1], true); }) }, '+ Προσθήκη φωτογραφίας')));
+    };
+    const askCrop = (ph, onlyIfNeeded) => cropper(ph, onlyIfNeeded, () => { mark(); draw(); });
+    draw();
+    return wrap;
+  }
+
+  /* cover: the project's image for its home-page strip, with its own crop (cover_crop) */
+  function coverField(label, obj) {
+    const wrap = h('div', { class: 'f' });
+    const STRIP = 1920 / 138; // shape of the home strip
+    const ask = () => cropper({ get image() { return obj.cover; }, get crop() { return obj.cover_crop; }, set crop(v) { obj.cover_crop = v; } }, false, () => { mark(); draw(); },
+      { ratio: STRIP, title: 'Crop για τη λωρίδα της αρχικής', hint: 'Σύρε το παράθυρο (ή κάνε κλικ στην εικόνα) για να διαλέξεις ποιο κομμάτι φαίνεται στη λωρίδα της αρχικής, σε desktop και tablet.', same: 'Η εικόνα έχει ήδη το σχήμα της λωρίδας — δεν χρειάζεται crop.' });
+    const draw = () => {
+      const t = thumb(obj.cover, obj.cover ? [
+        h('button', { onclick: () => pick(p => { obj.cover = p; obj.cover_crop = '50% 50%'; mark(); draw(); ask(); }) }, 'Αλλαγή'),
+        h('button', { onclick: ask }, 'Crop'),
+        h('button', { onclick: () => { obj.cover = ''; obj.cover_crop = '50% 50%'; mark(); draw(); }, title: 'Αφαίρεση' }, '×')
+      ] : [h('button', { onclick: () => pick(p => { obj.cover = p; obj.cover_crop = '50% 50%'; mark(); draw(); ask(); }) }, '+ Cover')]);
+      const pic = t.querySelector('.pic'), im = t.querySelector('.pic img');
+      t.style.width = '420px'; if (pic && im) { pic.style.aspectRatio = String(STRIP); pic.style.height = 'auto'; pic.style.width = '100%'; im.style.cssText = 'width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:' + (obj.cover_crop || '50% 50%'); pic.title = 'Έτσι φαίνεται στη λωρίδα της αρχικής'; }
+      wrap.replaceChildren(h('span', { class: 'flabel' }, label),
+        h('p', { class: 'hint', style: 'margin:-2px 0 10px' }, 'Η εικόνα του project στη λωρίδα της αρχικής (στη θέση του pattern). Χωρίς cover, η λωρίδα δείχνει το pattern.'),
+        h('div', { class: 'imgs' }, t));
+    };
+    draw();
+    return wrap;
+  }
+
+  /* ---------- crop picker: a window (square, or the shape given in opt.ratio) that slides over the photo ---------- */
+  function cropper(ph, onlyIfNeeded, done, opt = {}) {
+    const img = new Image();
+    img.onload = () => {
+      const W = img.naturalWidth, H = img.naturalHeight, ar = W / H, R = opt.ratio || 1;
+      if (Math.abs(ar / R - 1) <= 0.05) { if (!onlyIfNeeded) alert(opt.same || 'Η φωτογραφία είναι τετράγωνη — δεν χρειάζεται crop.'); return; }
+      const box = Math.min(opt.ratio ? 860 : 640, innerWidth - 80), sc = box / Math.max(W, H);
+      const dw = W * sc, dh = H * sc, horiz = ar > R; // horiz: the window slides left–right
+      const ww = horiz ? dh * R : dw, wh = horiz ? dh : dw / R, range = horiz ? dw - ww : dh - wh;
+      const m = /(-?[\d.]+)%\s+(-?[\d.]+)%/.exec(ph.crop || '') || [0, 50, 50];
+      let pos = Math.max(0, Math.min(100, parseFloat(horiz ? m[1] : m[2])));
+      const win = h('div', { style: `position:absolute;top:0;left:0;width:${ww}px;height:${wh}px;outline:2px solid #fff;box-shadow:0 0 0 9999px rgba(10,10,10,.55);cursor:${horiz ? 'ew' : 'ns'}-resize;touch-action:none` });
+      const stage = h('div', { style: `position:relative;width:${dw}px;height:${dh}px;overflow:hidden;margin:0 auto;user-select:none` },
+        h('img', { src: img.src, draggable: 'false', style: `display:block;width:${dw}px;height:${dh}px` }), win);
+      const place = () => { const off = range * pos / 100; win.style.transform = horiz ? `translateX(${off}px)` : `translateY(${off}px)`; };
+      place();
+      let start = null;
+      win.addEventListener('pointerdown', e => { start = { c: horiz ? e.clientX : e.clientY, pos }; win.setPointerCapture(e.pointerId); });
+      win.addEventListener('pointermove', e => { if (!start || !range) return; const d = (horiz ? e.clientX : e.clientY) - start.c; pos = Math.max(0, Math.min(100, start.pos + d / range * 100)); place(); });
+      win.addEventListener('pointerup', () => { start = null; });
+      stage.addEventListener('click', e => { if (e.target === win || !range) return; const r = stage.getBoundingClientRect(); const c = (horiz ? e.clientX - r.left - ww / 2 : e.clientY - r.top - wh / 2); pos = Math.max(0, Math.min(100, c / range * 100)); place(); });
+      const close = () => ov.remove();
+      const ov = h('div', { style: 'position:fixed;inset:0;z-index:20;background:rgba(10,10,10,.6);display:flex;align-items:center;justify-content:center' },
+        h('div', { style: 'background:#fff;border-radius:12px;padding:18px;max-width:94vw' },
+          h('b', {}, opt.title || 'Crop για tablet και mobile'),
+          h('p', { class: 'hint', style: 'margin:4px 0 14px' }, opt.hint || `Σύρε το τετράγωνο (ή κάνε κλικ στη φωτογραφία) για να διαλέξεις ποιο κομμάτι φαίνεται. Στο desktop η φωτογραφία φαίνεται ολόκληρη.`),
+          stage,
+          h('div', { style: 'display:flex;gap:8px;justify-content:flex-end;margin-top:14px' },
+            h('button', { class: 'btn ghost', onclick: () => { pos = 50; place(); } }, 'Κέντρο'),
+            h('button', { class: 'btn ghost', onclick: close }, 'Άκυρο'),
+            h('button', { class: 'btn', onclick: () => { const v = Math.round(pos * 10) / 10 + '%'; ph.crop = horiz ? `${v} 50%` : `50% ${v}`; close(); done(); } }, 'OK'))));
+      document.body.append(ov);
+    };
+    img.src = '/' + (ph.image || '').replace(/^\/+/, '');
+  }
+
+  function stringList(label, arr, placeholder) {
+    const wrap = h('div', { class: 'f' });
+    const draw = () => {
+      wrap.replaceChildren(h('span', { class: 'flabel' }, label),
+        ...arr.map((v, i) => h('div', { class: 'row' },
+          h('input', { type: 'text', value: v, placeholder, oninput: e => { arr[i] = e.target.value; mark(); } }),
+          h('button', { class: 'btn ghost small', onclick: () => { if (i) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; mark(); draw(); } } }, '↑'),
+          h('button', { class: 'btn ghost small', onclick: () => { if (i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; mark(); draw(); } } }, '↓'),
+          h('button', { class: 'btn danger small', onclick: () => { arr.splice(i, 1); mark(); draw(); } }, '×'))),
+        h('button', { class: 'btn ghost small', onclick: () => { arr.push(''); mark(); draw(); } }, '+ Προσθήκη'));
+    };
+    draw();
+    return wrap;
+  }
+
+  /* ---------- image picker ---------- */
+  let pickCb = null;
+  async function loadAssets() { assets = await (await fetch('/api/assets')).json(); }
+  function drawPicker() {
+    $('#pick .list').replaceChildren(...assets.slice().reverse().map(src => {
+      const t = thumb(src);
+      t.onclick = () => { const cb = pickCb; closePick(); cb && cb(src); };
+      return t;
+    }));
+  }
+  async function pick(cb) { pickCb = cb; await loadAssets(); drawPicker(); $('#pick').classList.add('on'); }
+  const closePick = () => { $('#pick').classList.remove('on'); pickCb = null; };
+  $('#pickClose').onclick = closePick;
+  $('#pick').addEventListener('click', e => { if (e.target.id === 'pick') closePick(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePick(); });
+  async function upload(files) {
+    let last = null;
+    for (const f of files) {
+      const r = await fetch('/api/upload', { method: 'POST', headers: { 'X-Filename': encodeURIComponent(f.name) }, body: f });
+      const j = await r.json();
+      if (!r.ok) { alert(j.error || 'Σφάλμα ανεβάσματος'); continue; }
+      last = j.path;
+    }
+    if (!last) return;
+    if (files.length === 1) { const cb = pickCb; closePick(); cb && cb(last); toast('Η εικόνα ανέβηκε.'); }
+    else { await loadAssets(); drawPicker(); toast('Ανέβηκαν ' + files.length + ' εικόνες — διάλεξε μία.'); }
+  }
+  const drop = $('#drop');
+  $('#drop input').onchange = e => upload([...e.target.files]);
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); upload([...e.dataTransfer.files]); });
+
+  /* ---------- list helper (collapsible cards) ---------- */
+  function cards(arr, summary, body, opts = {}) {
+    const wrap = h('div');
+    const draw = (openIdx) => {
+      wrap.replaceChildren(...arr.map((item, i) => {
+        const sumT = h('span', { class: 't' }, summary(item, i));
+        const card = h('details', { class: 'card', open: i === openIdx },
+          h('summary', {},
+            h('span', { class: 'num' }, String(i + 1).padStart(2, '0')), sumT,
+            h('span', { class: 'tools', onclick: e => e.preventDefault() },
+              h('button', { class: 'btn ghost small', title: 'Πάνω', onclick: () => { if (i) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; mark(); draw(i - 1); } } }, '↑'),
+              h('button', { class: 'btn ghost small', title: 'Κάτω', onclick: () => { if (i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; mark(); draw(i + 1); } } }, '↓'),
+              opts.fixed ? null : h('button', { class: 'btn danger small', onclick: () => { if (confirm('Να διαγραφεί;')) { arr.splice(i, 1); mark(); draw(); } } }, 'Διαγραφή'))),
+          h('div', { class: 'body' }));
+        card.addEventListener('toggle', () => {
+          const b = card.querySelector('.body');
+          if (card.open && !b.childElementCount) b.append(...body(item, i, () => { sumT.textContent = summary(item, i); }));
+        });
+        if (i === openIdx) card.dispatchEvent(new Event('toggle'));
+        return card;
+      }), opts.add ? h('button', { class: 'btn ghost', onclick: () => { arr.push(opts.add()); mark(); draw(arr.length - 1); } }, opts.addLabel || '+ Προσθήκη') : '');
+    };
+    draw();
+    return wrap;
+  }
+
+  /* ---------- sections ---------- */
+  const views = {
+    projects() {
+      const arr = D.projects.projects;
+      return [h('h2', {}, 'Projects'),
+        h('p', { class: 'hint' }, 'Η σειρά εδώ είναι η σειρά στο site (0.001, 0.002 …). Οι φωτογραφίες εμφανίζονται με τη σειρά που τις βάζεις.'),
+        cards(arr, p => `${p.number || ''} · ${p.title || ''}`, (p, i, upd) => [
+          h('div', { class: 'grid2' }, text('Αριθμός (π.χ. 0.001)', p, 'number', upd), text('Τίτλος', p, 'title', upd)),
+          rich('Κείμενο', p, 'text'),
+          colorField('Χρώμα εικονιδίων και λωρίδων (hex)', p, 'color'),
+          coverField('Cover εικόνα (λωρίδα αρχικής)', p),
+          imageList('Φωτογραφίες', p, 'photos'),
+          h('div', { class: 'imgs' },
+            image('Εικονίδιο (γεμάτο)', p, 'icon_fill'),
+            image('Εικονίδιο (περίγραμμα)', p, 'icon_outline'),
+            image('Λωρίδα pattern (138 × 1080, διάφανο φόντο)', p, 'pattern'))
+        ], {
+          addLabel: '+ Νέο project',
+          add: () => {
+            const last = arr[arr.length - 1] || {};
+            const n = arr.length + 1;
+            return { number: '0.' + String(n).padStart(3, '0'), title: 'Studying the ICON 0.' + String(n).padStart(3, '0'), text: '<p></p>',
+              photos: [], color: last.color || '#0a0a0a', icon_fill: last.icon_fill || '', icon_outline: last.icon_outline || '', pattern: last.pattern || '', cover: '', cover_crop: '50% 50%' };
+          }
+        })];
+    },
+    home() {
+      const block = (title, arr) => h('fieldset', {}, h('legend', {}, title),
+        h('p', { class: 'hint' }, 'Κάθε κουτί είναι ένα κομμάτι κειμένου στη θέση του στη σελίδα. Κράτα τον ίδιο αριθμό κομματιών — άλλαξε μόνο τα κείμενα.'),
+        cards(arr, it => strip(it.text).slice(0, 110) || '(κενό)', (it, i, upd) => [rich('Κείμενο', it, 'text', upd)], { fixed: true }));
+      return [h('h2', {}, 'Κείμενα αρχικής'),
+        block('Desktop και tablet', D.home.desktop), block('Mobile', D.home.mobile)];
+    },
+    manifesto() {
+      return [h('h2', {}, 'Manifesto'), h('p', { class: 'hint' }, 'Οι γραμμές του manifesto με τη σειρά.'),
+        stringList('Γραμμές', D.manifesto.lines)];
+    },
+    thoughts() {
+      const arr = D.thoughts.categories;
+      return [h('h2', {}, 'Thoughts'), h('p', { class: 'hint' }, 'Κατηγορίες και ποια projects ανήκουν σε κάθε μία (γράψε τον αριθμό, π.χ. 0.004).'),
+        cards(arr, c => `${c.name} — ${(c.projects || []).join(', ')}`, (c, i, upd) => [
+          text('Όνομα', c, 'name', upd),
+          stringList('Projects', c.projects = c.projects || [], '0.001')
+        ], { fixed: true })];
+    },
+    general() {
+      const g = D.general;
+      const fs = (title, obj, fields) => h('fieldset', {}, h('legend', {}, title), h('div', { class: 'grid2' }, fields.map(([k, l]) => text(l, obj, k))));
+      return [h('h2', {}, 'Γενικά'), h('p', { class: 'hint' }, 'Header, τίτλοι σελίδων, footer και σελίδα αποστολής.'),
+        fs('Header', g.header, [['logo', 'Logo (πάνω δεξιά)'], ['close', 'Σύμβολο κλεισίματος (σελίδα submit)']]),
+        fs('Τίτλοι σελίδων (πάνω αριστερά)', g.titles, [['home', 'Αρχική'], ['manifesto', 'Manifesto'], ['thoughts', 'Thoughts'], ['index', 'Index'], ['contact', 'Contact']]),
+        fs('Footer', g.footer, [['manifesto', 'Manifesto'], ['thoughts', 'Thoughts'], ['index', 'Index'], ['contact', 'Contact'], ['to_top', 'To top (mobile)']]),
+        fs('Contact', g, [['contact_button', 'Κουμπί σελίδας contact']]),
+        fs('Σελίδα submit', g.submit, [['email_placeholder', 'Πεδίο e-mail'], ['go_button', 'Κουμπί'], ['drop_text', 'Κείμενο περιοχής για σύρσιμο αρχείου']])];
+    }
+  };
+
+  function render() {
+    $('#tabs').replaceChildren(...SECTIONS.map(([k, l]) => h('button', { class: k === tab ? 'on' : '', onclick: () => { tab = k; render(); } }, l)));
+    $('#main').replaceChildren(...views[tab]());
+    window.scrollTo(0, 0);
+  }
+
+  fetch('/api/content').then(r => r.json()).then(d => { D = d; const l = d.general && d.general.header && d.general.header.logo; if (l) $('#brand').textContent = l; render(); })
+    .catch(() => { $('#main').textContent = 'Δεν βρέθηκε ο server. Άνοιξε τη διαχείριση με το admin.py.'; });
+})();
+</script>
+</body>
+</html>

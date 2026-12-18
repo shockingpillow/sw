@@ -1,0 +1,27 @@
+{
+  "categories": [
+    {
+      "name": "circular",
+      "projects": [
+        "0.004",
+        "0.006"
+      ]
+    },
+    {
+      "name": "rectangular",
+      "projects": [
+        "0.001",
+        "0.002",
+        "0.005",
+        "0.008"
+      ]
+    },
+    {
+      "name": "hybrid",
+      "projects": [
+        "0.003",
+        "0.007"
+      ]
+    }
+  ]
+}

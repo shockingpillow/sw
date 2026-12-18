@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en" class="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/icon-1-fill.svg" type="image/svg+xml">
+<title>setting — 0.236</title>
+<meta name="claude:search" content="Portfolio website of a graphic designer, built as one page with a manifesto, thoughts, an index and eight icon projects. Large black type on white, a 12-column grid, pattern strips and photos that move as you scroll. Works like a studio portfolio or design showcase.">
+<style>
+  /* 1 design pixel = 1/1918 of the viewport width (design: Desktop wide, 1918 × 1080) */
+  :root {
+    --u: calc(100vw / 1918);
+    --ink: #0a0a0a;
+    --grid: #ff0000;
+    --font: "Inter", "Neue Haas Unica W1G", "Neue Haas Unica", "Helvetica Neue", Helvetica, Arial, sans-serif; /* trial (17/12): Inter for everyone (Roboto Flex is still in assets/, swap the first name back to try it again) */
+  }
+  /* Roboto Flex (Google, SIL Open Font License), variable: weight 100–1000, width 25–151%, optical size; Latin, served with the site */
+  /* Inter (Rasmus Andersson, SIL Open Font License), variable: weight 100–900, optical size (Inter Display on large sizes); Latin, served with the site */
+  @font-face { font-family: "Inter"; src: url("assets/inter.woff2") format("woff2-variations"), url("assets/inter.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("assets/inter-italic.woff2") format("woff2-variations"), url("assets/inter-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Roboto Flex"; src: url("assets/roboto-flex.woff2") format("woff2-variations"), url("assets/roboto-flex.woff2") format("woff2"); font-weight: 100 1000; font-stretch: 25% 151%; font-style: normal; font-display: swap; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* (17/12) phones must not enlarge some texts on their own (Android Chrome did it to the image counter): every size stays exactly as set */
+  html, body { background: #fff; color: var(--ink); overflow-x: clip; }
+  body { font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; }
+
+  /* ---------- type styles from the Figma file ---------- */
+  .t { text-box: trim-both cap alphabetic; word-break: break-word; }
+  .xl { font-size: calc(220 * var(--u)); line-height: calc(200 * var(--u)); letter-spacing: -0.02em; font-weight: 400; }
+  .m  { font-size: calc(48 * var(--u));  line-height: calc(57 * var(--u));  letter-spacing: -0.02em; font-weight: 400; }
+  .p  { font-size: calc(24 * var(--u));  line-height: calc(32.1 * var(--u)); letter-spacing: -0.02em; font-weight: 400; }
+  .s  { font-size: calc(14 * var(--u));  line-height: calc(21 * var(--u));  letter-spacing: -0.02em; font-weight: 700; }
+  /* desktop: type never grows past its Figma size (px); on windows narrower than 1918 it still shrinks with the layout,
+     otherwise the absolutely placed text blocks would run into each other */
+  @media (min-width: 1025px) {
+    .xl { font-size: min(220px, calc(220 * var(--u))); line-height: min(200px, calc(200 * var(--u))); }
+    .m  { font-size: min(48px, calc(48 * var(--u)));  line-height: min(57px, calc(57 * var(--u))); }
+    .p  { font-size: min(24px, calc(24 * var(--u)));  line-height: min(32.1px, calc(32.1 * var(--u))); }
+    .s  { font-size: min(14px, calc(14 * var(--u)));  line-height: min(21px, calc(21 * var(--u))); }
+    .pmenu a { font-size: min(48px, calc(48 * var(--u))); line-height: min(57px, calc(57 * var(--u))); }
+    .ix li { font-size: min(48px, calc(48 * var(--u))); line-height: min(34px, calc(34 * var(--u))); height: min(34px, calc(34 * var(--u))); }
+    .th .nums a { white-space: nowrap; }
+  }
+  .ind { text-indent: calc(158 * var(--u)); }
+  .stick { position: sticky; top: 0; }
+  .pad30 { padding-top: calc(30 * var(--u)); }
+  .nowrap { white-space: nowrap; }
+  .t a { text-decoration: underline; text-decoration-thickness: from-font; text-underline-position: from-font; }
+
+  /* ---------- page canvas ---------- */
+  .page { position: relative; width: 100%; height: calc(11156 * var(--u)); overflow: clip; }
+  .abs { position: absolute; left: 0; width: calc(1918 * var(--u)); }
+
+  /* big background icon (Frame 164) */
+  .bg-icon { top: calc(-10 * var(--u)); height: calc(2784 * var(--u)); overflow: hidden; }
+  .bg-icon img { position: absolute; left: calc(-433 * var(--u)); top: 0; width: calc(2784 * var(--u)); height: calc(2784 * var(--u)); }
+
+  /* text proto meros */
+  .intro { top: calc(-10 * var(--u)); padding: calc(172 * var(--u)) calc(20 * var(--u)) 0; display: flex; flex-direction: column; }
+  .f102 { padding: calc(20 * var(--u)) 0; }
+  .f91  { padding: calc(20 * var(--u)) 0; }
+  .col  { display: flex; flex-direction: column; align-items: flex-start; }
+  .g24 { gap: calc(24 * var(--u)); } .g32 { gap: calc(32 * var(--u)); }
+  .g48 { gap: calc(48 * var(--u)); } .g64 { gap: calc(64 * var(--u)); }
+  .w100 { width: 100%; }
+  .f107 { padding: calc(20 * var(--u)) 0; }
+  .f150 { width: calc(1960 * var(--u)); max-width: calc(1878 * var(--u)); }
+
+  /* pattern home page */
+  .patterns { top: calc(2843 * var(--u)); left: 0; width: calc(1918 * var(--u)); display: flex; flex-direction: column; align-items: center; }
+  .footnote { width: calc(1918 * var(--u)); height: calc(20 * var(--u)); padding: 0 calc(22 * var(--u)); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .footnote { box-sizing: border-box; max-width: calc(100vw - var(--sbw, 0px)); align-self: flex-start; } /* keep "view" clear of a visible scrollbar (Windows) */
+  .footnote .data { display: flex; gap: calc(20 * var(--u)); }
+  .footnote .data > span { width: calc(296 * var(--u)); }
+  .footnote a { text-decoration: none; }
+  .footnote a:hover { text-decoration: underline; }
+  .strip { display: block; width: calc(1920 * var(--u)); height: calc(138 * var(--u)); flex-shrink: 0; mix-blend-mode: darken; }
+  .strip img { width: 100%; height: 100%; object-fit: cover; }
+  .strip img.cover { mix-blend-mode: normal; } /* a cover photo shows as it is */
+  /* hovering a strip (or its label) lays the project's colour (CMS "color") over the strip at 15% */
+  .strip { position: relative; }
+  .strip::after { content: ''; position: absolute; inset: 0; background: var(--pc, #0a0a0a); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+  @media (hover: hover) { .pat:hover .strip::after { opacity: .15; } }
+  /* desktop + tablet: each project strip (label + pattern) sticks to the top; the next one slides over it, on white */
+  .pat { width: 100%; display: flex; flex-direction: column; align-items: center; }
+  @media (min-width: 601px) { .pat { position: sticky; top: 0; background: #fff; isolation: isolate; } }
+
+  /* gutter = two hairlines 20px apart */
+  .gutter { height: calc(20 * var(--u)); width: 100%; border-top: 1px solid #0a0a0a; border-bottom: 1px solid #0a0a0a; flex-shrink: 0; }
+  #v-home .gutter { border-color: transparent; } /* the double lines on the home page are removed (17/12); the 20 px space stays, so the gaps don't move */
+
+  /* text 2 */
+  .text2 { top: calc(5691 * var(--u)); height: calc(1080 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+  .text2 .gutter { position: sticky; top: 0; }
+  #v-home .text2 .tips, #v-home .text2 .tips p { position: static !important; } /* the four points move as one block, so the line keeps its distance */
+  .text2 .gutter-tips { position: relative; width: calc(100% + 40 * var(--u)); margin-left: calc(-20 * var(--u)); } /* the line under the four points moves with them, always 48px below the last line */
+  .f154 { width: 100%; padding: 0 calc(20 * var(--u)); }
+  .right { width: 100%; display: flex; justify-content: flex-end; padding: 0 calc(10 * var(--u)); }
+  .tips { display: flex; gap: calc(20 * var(--u)); width: calc(1918 * var(--u)); }
+  .tips p { width: calc(455 * var(--u)); }
+  .tips p:last-child { width: calc(451 * var(--u)); }
+
+  /* animation icon */
+  .anim { top: calc(7091 * var(--u)); left: 0; height: calc(1080 * var(--u)); display: flex; align-items: center; justify-content: center; }
+  .anim img { width: calc(560 * var(--u)); height: calc(560 * var(--u)); }
+
+  /* text 3 */
+  .text3 { top: calc(8491 * var(--u)); height: calc(2665 * var(--u)); padding-bottom: 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: calc(64 * var(--u)); }
+  .f166 .iris { margin-top: calc(44 * var(--u)); } /* 64px from the paragraph above, as before; sticks until the end of the section */
+  .f166 { width: 100%; padding: 0 calc(20 * var(--u)); display: flex; flex-direction: column; gap: calc(20 * var(--u)); }
+  .row-between { display: flex; justify-content: space-between; align-items: flex-start; width: calc(1878 * var(--u)); }
+  .two { display: flex; gap: calc(18 * var(--u)); align-items: flex-start; }
+
+  /* ---------- fixed chrome: header, footer, grid ---------- */
+  .header { position: fixed; z-index: 5; top: 0; left: 0; width: 100%; padding-top: calc(20 * var(--u)); pointer-events: none; }
+  .header .bar { height: calc(157 * var(--u)); padding: 0 calc(20 * var(--u)); display: flex; justify-content: space-between; align-items: center; }
+  .header a { text-decoration: none; pointer-events: auto; }
+  /* project number hover menu (Figma "Drop 0N M": the other 7 projects, M type, 15px apart, opens 187px under the number, moves in from the right) */
+  .pmenu { position: fixed; z-index: 6; display: flex; flex-direction: column; gap: calc(15 * var(--u)); padding: calc(20 * var(--u)) calc(40 * var(--u)) calc(20 * var(--u)) 0; margin-top: calc(-20 * var(--u));
+           pointer-events: none; opacity: 0; transform: translateX(calc(60 * var(--u))); transition: transform .3s ease-out, opacity .3s ease-out; visibility: hidden; }
+  .pmenu.open { pointer-events: auto; opacity: 1; transform: none; visibility: visible; }
+  .pmenu a { font-size: calc(48 * var(--u)); line-height: calc(57 * var(--u)); letter-spacing: -0.02em; text-box: trim-both cap alphabetic; color: inherit; }
+  .pmenu a:hover, .pmenu a:focus-visible { text-decoration: underline; }
+  body.on-project #hTitle { cursor: pointer; }
+  @media (max-width: 600px) { .pmenu a { font-size: calc(24 * var(--u)); line-height: calc(32.1 * var(--u)); } .pmenu { gap: calc(12 * var(--u)); padding-right: 0; align-items: flex-end; } }
+  /* project pages: negative header type (white + difference = black on white, white on black, inverted over images) */
+  body.on-project .header { mix-blend-mode: difference; }
+  body.on-project .header, body.on-project .header a, body.on-project .header button, body.on-project .header .bar > * { color: #fff; }
+
+  .footer { position: fixed; z-index: 5; left: 0; bottom: 0; width: 100%; height: calc(64 * var(--u)); padding: 0 calc(20 * var(--u)); display: flex; align-items: center; gap: calc(20 * var(--u)); }
+  /* a white band behind the footer links, so they always read — the same as the labels on the home strips: 20 px tall, 1.5 px above and below the text (17 = the text's height) */
+  .footer::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: calc((100% - 17px) / 2 - 1.9px); height: 20px; background: #fff; pointer-events: none; }
+  .footer a { width: calc(296 * var(--u)); padding: calc(5 * var(--u)) 0; text-decoration: none; }
+  .footer a:hover, .footer a[aria-current="page"] { text-decoration: underline; }
+
+  .grid { position: fixed; z-index: 6; inset: 0; pointer-events: none; }
+  /* show: all lines draw down from the top together; hide: they pull back up together */
+  .grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid);
+            transform: scaleY(0); transform-origin: top; transition: transform .45s cubic-bezier(.65, 0, .35, 1) var(--hide-delay, 0ms); }
+  .grid.on i { transform: scaleY(1); transition-delay: var(--show-delay, 0ms); }
+  .grid-toggle.anim-toggle { left: calc(1601.67 * var(--u)); } /* desktop column 11 */
+  body:not(.on-home) .anim-toggle { display: none; } /* only the home page has the animation */
+  body.no-anim *, body.no-anim *::before, body.no-anim *::after { transition: none !important; animation: none !important; }
+  .grid-toggle { position: fixed; z-index: 7; left: calc(1759.83 * var(--u)); bottom: calc(32 * var(--u)); transform: translateY(50%); background: none; border: 0; cursor: pointer; color: var(--grid); font-family: var(--font); }
+
+  /* small notice for pages that are not built yet */
+  /* ---------- inner pages (design frames 1918 × 1080, content from y=188/316) ---------- */
+  .view { display: none; }
+  .view.on { display: block; }
+  .pg { position: relative; width: 100%; height: calc(var(--h) * var(--u)); }
+  .header .bar > * { pointer-events: auto; }
+  .header .close { text-decoration: none; margin-left: auto; } /* same XL style as the page titles (220/200) */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* manifesto: six 138px rows, a black bar hides each sentence until hovered */
+  .mf { list-style: none; position: absolute; top: calc(188 * var(--u)); left: 0; width: 100%; }
+  .mf li { position: relative; height: calc(138 * var(--u)); display: flex; align-items: center; padding: 0 calc(20 * var(--u)); cursor: default; }
+  .mf li .m { position: relative; }
+  .mf li::after { content: ""; position: absolute; left: calc(20 * var(--u)); right: calc(20 * var(--u)); top: calc(20 * var(--u)); bottom: calc(20 * var(--u)); background: #0a0a0a; transform-origin: left center; transition: transform 1.1s cubic-bezier(.65,0,.35,1); }
+  .mf li:hover::after, .mf li.open::after, .mf li:focus-within::after { transform: scaleX(0); }
+
+  /* thoughts: categories left, icon numbers in 138px buttons on the last column */
+  .th { position: absolute; top: calc(316 * var(--u)); left: 0; width: 100%; }
+  .th .cat { position: absolute; left: 0; width: 100%; top: calc(var(--y) * var(--u)); }
+  .th .cat > .m { position: absolute; left: calc(20 * var(--u)); top: 0; }
+  .th .nums { position: absolute; left: calc(1760 * var(--u)); width: calc(138 * var(--u)); }
+  .th .nums a { position: absolute; left: 0; top: calc(var(--y) * var(--u)); width: 100%; height: calc(138 * var(--u)); text-decoration: none; padding-top: calc(14 * var(--u)); transition: color .2s; }
+  .th .nums a:hover, .ix a:hover { color: #808080; }
+
+  /* index */
+  .ix { list-style: none; position: absolute; top: calc(316 * var(--u)); left: calc(20 * var(--u)); width: calc(1876 * var(--u)); }
+  .ix li { height: calc(34 * var(--u)); margin-bottom: calc(20 * var(--u)); display: flex; align-items: center; font-size: calc(48 * var(--u)); line-height: calc(34 * var(--u)); letter-spacing: -0.02em; }
+  .ix li > * { text-box: trim-both cap alphabetic; }
+  .ix li span:first-child { width: calc(158.17 * var(--u)); flex-shrink: 0; } /* the name starts on the left edge of grid column 2 */
+  .ix li a { margin-left: auto; text-decoration: none; transition: color .2s; }
+  .ix li { position: relative; transition: color .2s; } .ix li a::after { content: ''; position: absolute; left: 0; right: 0; top: -8px; bottom: -8px; } /* (18/12) the whole row opens the project */
+  .ix li:hover, .ix li:hover a { color: #808080; }
+
+  /* contact + submit */
+  .ct-btn { position: absolute; left: 50%; top: calc(540 * var(--u)); transform: translate(-50%, -50%); text-decoration: none; white-space: nowrap; padding: 12px 0; }
+  .ct-btn:hover { text-decoration: underline; }
+  .sb { position: absolute; left: 50%; top: calc(540 * var(--u)); transform: translate(-50%, -50%); }
+  .sb-mail { position: relative; width: calc(320 * var(--u)); min-width: 260px; height: calc(46 * var(--u)); min-height: 40px; }
+  .sb-mail input, .sb-go { position: absolute; inset: 0; width: 100%; height: 100%; border: 1px solid #bdbdbd; background: #fff; font: 400 14px/1 var(--font); letter-spacing: -0.02em; text-align: center; color: #0a0a0a; border-radius: 0; outline: none; }
+  .sb-mail input::placeholder { color: #808080; }
+  .sb-mail input:focus { border-color: #0a0a0a; }
+  .sb-go { background: #0a0a0a; color: #fff; border-color: #0a0a0a; font-weight: 700; cursor: pointer; }
+  .sb-go:hover { background: #222; }
+  .sb-drop { display: flex; align-items: center; justify-content: center; text-align: center; width: calc(480 * var(--u)); min-width: 300px; height: calc(270 * var(--u)); min-height: 170px; border: 1px dashed #808080; font: 400 14px/1.4 var(--font); color: #555; cursor: pointer; padding: 16px; transition: background .2s, border-color .2s; }
+  .sb-drop.over { background: #f2f2f2; border-color: #0a0a0a; color: #0a0a0a; }
+  .sb-drop.done { border-style: solid; border-color: #0a0a0a; color: #0a0a0a; }
+  .sb-step[hidden] { display: none; }
+  .pj .t-only { display: none; }
+  /* desktop project pages: a white band under the fixed footer at the very end, so its links stay readable over the artwork */
+  @media (min-width: 1025px) {
+    .pj.on::after { content: ''; position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: calc(64 * var(--u)); background: #fff; pointer-events: none; }
+  }
+  /* tablet: a white band at the very bottom of every page, so at the end of the scroll the fixed footer sits on white */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .view.on::after { content: ''; position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: calc(48 * var(--u)); background: #fff; pointer-events: none; }
+  }
+  .footnote .data .fs { display: none; }
+  @media (min-width: 1025px) { body.closing #hTitle { visibility: hidden; } }
+
+
+  /* project page — positions from the "project 1 - 1920x" frame */
+  /* the page ends exactly when the last column (y=5791) reaches the top, so all columns line up */
+  .pj-lay.ph { z-index: 2; } .pj-pats > div { z-index: 3; } /* photos pass over the big icons; the strips pass over the photos */
+  .pj { --np: 0; overflow: clip; height: calc((5791 + var(--shift, 927) + var(--np) * 1080) * var(--u) + 100vh + 2px); } /* --shift = SHIFT in the script: the photos start after the icons */ /* --np = extra photos */
+  .pj-out { position: absolute; left: calc(20 * var(--u)); top: calc(-215.5 * var(--u)); width: calc(1392 * var(--u)); height: calc(1392 * var(--u)); }
+  .pj-out img { width: 100%; height: 100%; }
+  .pj-lay { position: absolute; top: calc(var(--y) * var(--u)); bottom: 0; left: calc(var(--x) * var(--u)); width: calc(928 * var(--u)); pointer-events: none; }
+  .pj-stick { position: sticky; top: calc(var(--o) * var(--u)); margin-top: calc(var(--o) * var(--u)); width: calc(928 * var(--u)); height: calc(928 * var(--u)); }
+  .pj-fill { width: 100%; height: 100%; }
+  /* project colour: the drawn image is moved out of view and the element is painted with --pc through the image's shape */
+  img.ink { background-color: var(--pc, #0a0a0a); object-position: -99999px -99999px;
+    -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+  img.ink.pat { -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: top; mask-position: top; }
+  /* desktop on wide / short windows (e.g. iMac with a browser window shorter than 16:9): the sticky icons and photos
+     shrink to fit between their sticky top and the bottom of the window, so they are never cut */
+  @media (min-width: 1025px) {
+    .pj-stick { --fit: min(calc(var(--s, 928) * var(--u)), calc(100vh - var(--o) * var(--u))); width: var(--fit) !important; height: var(--fit) !important; }
+    .pj-lay:not(.at-right) .pj-stick { margin-left: auto; } /* when they shrink, both columns keep their inner edges: the pair stays together and the spare room goes to the outer sides */
+    /* every photo spans 6 grid columns (6 × 138.17 + 5 × 20 = 929): columns 1–6 on the left (from 20), 7–12 on the right (from 969).
+       Height = its own shape, but never taller than the screen (then it is cropped top/bottom). It sticks with its middle on the
+       middle of the big icon (icon: top 211, size min(928, screen − 211)), moving up only as much as needed to stay on screen. */
+    .pj-lay.ph { width: calc(929 * var(--u)) !important; }
+    .pj-lay.ph:not(.at-right) { left: calc(20 * var(--u)) !important; }
+    .pj-lay.ph.at-right { left: calc(969 * var(--u)) !important; }
+    .pj-lay.ph .pj-stick { --pw: calc(929 * var(--u)); --ph: min(calc(var(--pw) / var(--ar, 1)), calc((100vh - var(--hb, 0px) - var(--fb, 0px)) - 40 * var(--u)));
+      width: var(--pw) !important; height: var(--ph) !important; margin-left: 0 !important;
+      top: calc(var(--hb, 0px) + ((100vh - var(--hb, 0px) - var(--fb, 0px)) - var(--ph)) / 2); } /* centred between the header and the footer: same space above and below */
+    .pj-lay.ph .pj-photo { object-fit: cover; }
+    /* the big icons sit in the middle of the 6 columns on their side, so they stay in the middle of the photos */
+    .pj-lay.f2 { left: calc(20 * var(--u)) !important; width: calc(929 * var(--u)) !important; }
+    .pj-lay.f1 { left: calc(969 * var(--u)) !important; width: calc(929 * var(--u)) !important; }
+    .pj-lay.f1 .pj-stick, .pj-lay.f2 .pj-stick { --fit: min(calc(928 * var(--u)), calc((100vh - var(--hb, 0px) - var(--fb, 0px)) - 40 * var(--u))); margin-left: calc((929 * var(--u) - var(--fit)) / 2) !important; top: calc(var(--hb, 0px) + ((100vh - var(--hb, 0px) - var(--fb, 0px)) - var(--fit)) / 2); } /* centred between the header and the footer */
+  }
+  .pj-photo { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .pj-title { position: absolute; left: calc(20 * var(--u)); top: calc(791 * var(--u)); width: calc(640 * var(--u)); }
+  .pj-body { position: absolute; left: calc(970 * var(--u)); top: calc(815 * var(--u)); width: calc(917 * var(--u)); display: flex; flex-direction: column; gap: calc(21 * var(--u)); }
+  @media (min-width: 1025px) {
+    /* "scroll" ends twice as far above "manifesto" as "manifesto" is above the bottom (measured from the footer's old centre line, 32 from the bottom — the project text stays where it was) */
+    .pj-body { top: calc(100vh - 96 * var(--u) + 0.36385 * min(14px, calc(14 * var(--u))) - var(--bh, calc(135.6 * var(--u)))); }
+    .pj-title { top: calc(100vh - 96 * var(--u) + 0.36385 * min(14px, calc(14 * var(--u))) - var(--bh, calc(135.6 * var(--u))) - 24 * var(--u)); }     /* title keeps its 24 above the text */
+  }
+  .pj-next { display: none; } /* (18/12) desktop / tablet / mobile set it below */
+  .home-intro, .intro-hint { display: none; } /* (18/12) desktop and tablet only */
+  body.on-home .home-intro > a { bottom: calc(20px + 0.016em) !important; } /* (18/12) the bottom of "s" just touches the 20 px bottom band (the tail of "p" goes under it) */
+  @media (min-width: 601px) { /* (18/12) a hint to scroll on the opening screen: "scroll to explore" in S, in the bottom band (footer), ending on the right edge of column 11 (desktop) / 5 (tablet), still; it goes away at the first scroll */
+    body.on-home .intro-hint { display: block; position: fixed; z-index: 7; left: calc(var(--gc10, 1601.67px) + var(--c, 138px)); bottom: 10px; translate: -100% 50%; font-size: 14px !important; line-height: 21px !important; letter-spacing: -0.02em; font-weight: 700; color: #0a0a0a; transition: opacity .2s; }
+    @media (max-width: 1024px) { body.on-home .intro-hint { left: calc(var(--gc4, 690px) + var(--c, 140px)); } }
+    body.hint-off .intro-hint { opacity: 0; }
+    .intro-hint { pointer-events: none; } /* (18/12) it only shows; once faded it must not catch the click meant for TO TOP under it */
+  }
+  @media (min-width: 601px) and (max-width: 1024px) { /* (18/12) tablet: the same opening screen as desktop, in the tablet XL (120 / 109) */
+    body.on-home .home-intro { display: block; position: absolute; top: 0; left: 0; right: 0; height: 100vh; z-index: 2; pointer-events: none; }
+    body.on-home .home-intro > a { position: absolute; bottom: 37px; font-size: 120px !important; line-height: 109px !important; letter-spacing: -0.02em; text-box: trim-both cap alphabetic; color: #0a0a0a; text-decoration: none; pointer-events: auto; }
+    body.on-home .home-intro > a:first-child { left: var(--gc0, 20px); }
+    body.on-home .home-intro > a:last-child { right: 20px; }
+    html.auto body.on-home #v-home { margin-top: 100vh; }
+    .footer > a#fDay, .footer > a[data-nav="work"], .footer > a[data-nav="index"] { transition: opacity .2s, translate .3s ease; }
+    body.on-home.intro-on .footer > a#fDay, body.on-home.intro-on .footer > a[data-nav="work"], body.on-home.intro-on .footer > a[data-nav="index"] { opacity: 0; pointer-events: none; }
+  }
+  @media (max-width: 1024px) { .pj-body p { letter-spacing: -0.02em !important; } } /* (18/12) tablet / mobile project text: −2% of its own size (it kept the S spacing, −0.28 px) */
+  @media (max-width: 600px) { /* (18/12) mobile, as on desktop / tablet: the strip spans the 4 columns, filled with the project's fill icon (12 px, 1 px apart); "next →" and the next project's number at the end, in Titles (96) */
+    .pj-pats > div:nth-child(1) { width: calc(400 * var(--u)) !important; }
+    .pj-pats > div:nth-child(1) img.tiled:not(.ink) { object-position: -99999px -99999px; background: var(--tile) left top / 13px 13px repeat; }
+    .pj-pats > div:nth-child(1) img.tiled.ink { -webkit-mask-image: var(--tile); mask-image: var(--tile); -webkit-mask-size: 13px 13px; mask-size: 13px 13px; -webkit-mask-repeat: repeat; mask-repeat: repeat; -webkit-mask-position: left top; mask-position: left top; }
+    body.on-project { padding-bottom: 0 !important; } .pj { padding-bottom: 100vh !important; padding-bottom: 100lvh !important; } /* the page ends on a white screen: the strip has just left it */
+    .pj > .pj-next { display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 0; position: absolute !important; z-index: 1; left: calc(20 * var(--u)) !important; right: calc(20 * var(--u)); bottom: 28px !important; width: auto !important; grid-column: auto !important; grid-row: auto !important; font-size: 96px !important; line-height: 87px !important; letter-spacing: -0.02em; font-weight: 400; white-space: nowrap; color: #0a0a0a; text-decoration: none; }
+    .pj-next > span { text-box: trim-both cap alphabetic; letter-spacing: -0.02em; } /* −2% of each span's own size */
+    .pj > .pj-next > span:first-child { font-size: 24px; line-height: 32.1px; } /* (18/12) "next →" in P (24 / 32.1), on the left, on the same baseline as the number, at the bottom */
+    .pj > .pj-next > span:last-child { font-size: 96px; } /* (18/12) the number in Titles (mob) (96, like SW), on the right */
+  }
+  .pj-pats > div { position: absolute; bottom: -100vh; width: calc(138 * var(--u)); pointer-events: none; }
+  .pj-pats img { position: -webkit-sticky; position: sticky; top: 0; display: block; width: 100%; height: max(calc(1080 * var(--u)), 100vh); object-fit: cover; object-position: top; }
+  /* home: every text block is sticky (test) */
+  #v-home .intro p, #v-home .intro .col > div,
+  #v-home .text2 p, #v-home .text2 .col, #v-home .text2 .right, #v-home .text2 .tips,
+  #v-home .text3 p, #v-home .text3 .col, #v-home .text3 .row-between, #v-home .text3 .two, #v-home .text3 .t.m.stick {
+    position: sticky; top: 0;
+  }
+
+  /* section 3: "There is no better feeling than this" and "This is when the ego dissolves…" stick one by one, not as one block:
+     their column steps aside (display: contents), so each paragraph sticks within the whole section; 20 (section gap) + 44 = the 64 px between them */
+  #v-home .text3 .f166 > .col:first-child { display: contents; }
+  #v-home .text3 .f166 > .col:first-child > p + p { margin-top: calc(44 * var(--u)); }
+  #v-home .text3 .f166 > .col:first-child > p.xl { position: relative; top: auto; } /* "There is no better feeling than this" is not sticky: it scrolls away */
+
+  /* the source of the home text, at the very end of the page, in S */
+  #v-home .text3 p.src { position: relative; top: auto; margin-top: calc(44 * var(--u)); } /* not sticky; 20 + 44 = 64 under "It’s our job to find it." */
+  #v-home .home-continue { display: flex; flex-wrap: wrap; row-gap: 40px; justify-content: space-between; align-items: flex-end; margin: var(--hc-mt, 0px) 20px var(--hc-mb, 0px) var(--gc0, 20px); }
+  #v-home .home-continue > a:last-child { margin-left: auto; } /* whole words: when they don't fit side by side, index goes under pillows, still on the right */
+  #v-home .home-continue > a { text-box: trim-both cap alphabetic; color: #0a0a0a; text-decoration: none; transition: color .2s; } /* (18/12) end of home: "pillows" on the left and "index" on the right, in XL, 128 px under Source; it leads on to pillows */
+  #v-home .home-continue > a:hover { color: #808080; }
+  #v-home .home-continue { --hc-mt: -32px; --hc-mb: 0px; } /* outside the text section, so the sticky lines above let go as before; 128 px under Source */
+  #v-home .home-continue > a { padding-bottom: calc(20px + 0.016em); } /* at the end of the page the letters sit on the bottom: the round bottom of "s" just touches the 20 px bottom band (the tail of "p" goes under it) */
+  .m-home .src { margin-top: calc(64 * var(--u)); }
+  .src a { color: inherit; }
+
+  .m-home, .ix .mo, .footer .to-top { display: none; }
+
+  /* header: one fixed size per breakpoint, it never scales with the window (17/12) — desktop 220, tablet 120, mobile SW 96 / title 24 */
+  @media (min-width: 601px) and (max-width: 1024px) { #hLogo, #hTitle { font-size: 120px !important; line-height: 109px !important; } .header .bar { height: 85px !important; } }
+  /* type never scales (17/12): every font keeps its Figma px size on every breakpoint and every width (layout may still scale) */
+  @media (max-width: 600px) {
+    .m, .p { font-size: 18px !important; line-height: 24.1px !important; } /* mobile Paragraph (17/12): 18 / 24.1 (same ratio as 24 / 32.1) */
+    .m-home .ttl { font-size: 18px !important; line-height: 24.1px !important; } /* Paragraph Bold */
+    .m.mob48, .mob48, .m-home .ttl.mob48 { font-size: 40px !important; line-height: 47.5px !important; }
+    .s { font-size: 14px !important; line-height: 21px !important; }
+    .ix li { font-size: 18px !important; line-height: 24.1px !important; }
+    .pj-body p { font-size: 18px !important; line-height: 24.1px !important; }
+    .pmenu a { font-size: 18px !important; line-height: 24.1px !important; }
+    .header .close { font-size: 72px !important; }
+  }
+  @media (min-width: 601px) and (max-width: 1024px) { /* tablet project pages keep a scaled layout inside, but not their type */
+    html.auto .pj .xl { font-size: 120px !important; line-height: 109px !important; }
+    html.auto .pj .m { font-size: 48px !important; line-height: 57px !important; }
+    html.auto .pj .p, html.auto .pj-body p { font-size: 24px !important; line-height: 32.1px !important; }
+    html.auto .pj-body p { font-weight: 400; } /* (18/12) project text = P 24 / 32.1 Regular (was 24 Bold) */
+    html.auto .pj-body { left: var(--gc3, 522px) !important; width: calc(100vw - var(--sbw, 0px) - 20px - var(--gc3, 522px)); gap: 32.1px; top: calc(100vh - 20px - 64px - var(--bh, 600px)) !important; } /* (18/12) columns 4–6; the whole text fits on the opening screen, ending 64 px above the bottom band */
+    html.auto .pj-title { left: var(--gc0, 20px) !important; width: calc(var(--gc3, 522px) - 40px); top: calc(100vh - 20px - 64px - var(--bh, 600px)) !important; } /* (18/12) on column 1, its top level with the text's */
+    html.auto .pj .s { font-size: 14px !important; line-height: 21px !important; }
+  }
+  @media (max-width: 600px) { html body #v-work { padding-top: var(--plT) !important; } }
+  /* mobile "header 1" (the link row) on touch (17/12): the row sits above everything again, and every link can be tapped over the whole height of the white row (its text box alone is only 10 px tall) */
+  @media (max-width: 600px) {
+    .footer { z-index: 7 !important; }
+    .footer a:not(.to-top)::after { content: ''; position: absolute; left: -8px; right: -8px; top: -12px; bottom: -12px; }
+  }
+  /* image counter (17/12): mobile in the middle of the bottom band; desktop and tablet in the top link row, ending on column 10 (desktop) / 5 (tablet) */
+  /* mobile home only (17/12): header 1 sits under the header as a column — pillows / index / contact — in the same style as the day (Paragraph 24 / 32.1),
+     right-aligned under it; no white band, no day link (the day is already the title) */
+  @media (max-width: 600px) {
+    body.h1-col .footer > a:not(.to-top) { translate: 0 calc(-1 * var(--sy, 0px)) !important; opacity: var(--colo, 1) !important; pointer-events: auto !important; transition: none !important; } /* the words scroll up with the page and fade before they reach the title (the row itself doesn't move, so TO TOP stays in place) */
+    body.h1-col .footer { top: calc(var(--hb, 90px) + 32.1px - 0.727 * 24px) !important; /* every line 32.1 px apart, baseline to baseline: friday / pillows / index / contact */ left: auto !important; right: calc(20 * var(--u)) !important; width: auto !important; height: auto !important; display: flex !important; flex-direction: column; align-items: flex-end; gap: calc(32.1px - 0.727 * 24px); background: transparent !important; }
+    body.h1-col .footer::before { display: none !important; }
+    body.h1-col .footer > a:not(.to-top) { position: static !important; left: auto !important; right: auto !important; transform: none !important; font-size: 24px !important; line-height: 32.1px !important; font-weight: 400; letter-spacing: -0.02em; text-box: trim-both cap alphabetic; text-align: right; }
+    body.h1-col .footer > #fDay { display: none !important; }
+    body.h1-col .footer > a:not(.to-top)::after { top: -7px; bottom: -7px; }
+  }
+  /* desktop home (18/12): like mobile — pillows / index / contact as a column under the day, in its style (XL 220 / 200), on column 1;
+     every line 200 apart, baseline to baseline; it scrolls away with the page, then the usual header 1 is there. The home text starts 600 lower. */
+  @media (min-width: 1025px) {
+    /* (18/12) desktop home column removed: header 1 on top as before */
+    /* (18/12) desktop home opens on a white screen the size of the viewport: "pillows" bottom left and "index" bottom right, in XL; the text starts below it */
+    body.on-home .home-intro { display: block; position: absolute; top: 0; left: 0; right: 0; height: 100vh; z-index: 2; pointer-events: none; }
+    body.on-home .home-intro > a { position: absolute; bottom: 37px; font-size: 220px !important; line-height: 200px !important; letter-spacing: -0.02em; text-box: trim-both cap alphabetic; color: #0a0a0a; text-decoration: none; pointer-events: auto; }
+    body.on-home .home-intro > a:first-child { left: var(--gc0, 20px); }
+    body.on-home .home-intro > a:last-child { right: 20px; }
+    html.auto body.on-home #v-home { margin-top: 100vh; }
+    /* while those two words are on screen, header 1 keeps only "contact" */
+    .footer > a#fDay, .footer > a[data-nav="work"], .footer > a[data-nav="index"] { transition: opacity .2s; }
+    body.on-home.intro-on .footer > a#fDay, body.on-home.intro-on .footer > a[data-nav="work"], body.on-home.intro-on .footer > a[data-nav="index"] { opacity: 0; pointer-events: none; }
+    #v-home .f166 { gap: 24px; } /* (18/12) the 20px gaps become 24px */
+    .pj-pats > div:not(:nth-child(12)) { display: none !important; } /* (18/12) project pages: of the 12 pattern strips only the 12th stays */
+    html.auto .pj-pats > div:nth-child(12) { left: var(--gc0, 20px) !important; width: calc(12 * var(--c, 138px) + 220px) !important; } /* (18/12) ...across all 12 grid columns */
+    html.auto .pj-pats > div:nth-child(12) img:not(.ink) { object-position: -99999px -99999px; background: var(--pat) left top / auto 100% repeat-x; } /* the pattern repeats at its own size instead of being blown up */
+    html.auto .pj-pats > div:nth-child(12) img.ink { -webkit-mask-size: auto 100%; mask-size: auto 100%; -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; -webkit-mask-position: left top; mask-position: left top; }
+    html.auto .pj-pats > div:nth-child(12) img.tiled:not(.ink) { background: var(--tile) left top / 13px 13px repeat; } /* (18/12) the strip = the project's fill icon, 12 px, 1 px apart, repeated over the whole screen */
+    /* (18/12) end of a project, like mobile: the strip scrolls on normally over the pinned photos and big icon; whatever is below its bottom edge is cut away, so it leaves white */
+    html.auto .pj-pats > div:nth-child(12) { bottom: auto !important; height: max(1080px, 100vh); }
+    html.auto .pj.on::after { display: none; } /* (18/12) the old 64 px white band at the end would cut "next →"; the fixed bottom band does its job now */
+    html.auto .pj-next > span { text-box: trim-both cap alphabetic; }
+    html.auto .pj-next { display: flex; justify-content: space-between; right: 20px; position: absolute; z-index: 1; left: var(--gc0, 20px); bottom: 37px; font-size: 220px !important; line-height: 200px !important; text-box: trim-both cap alphabetic; white-space: nowrap; color: #0a0a0a; text-decoration: none; } /* (18/12) "next →" in XL on the white screen at the end of a project, column 1, aligned to the bottom (as far above the bottom band as SW is below the top one); opposite it, on the right edge, the number of the project it goes to */
+    html.auto .pj { height: calc((5318 + var(--shift, 927) + var(--np) * 1080) * var(--u) + max(1080px, 100vh) + 100vh) !important; }
+    html.auto .pj-pats > div:nth-child(12) img.tiled.ink { -webkit-mask-image: var(--tile); mask-image: var(--tile); -webkit-mask-size: 13px 13px; mask-size: 13px 13px; -webkit-mask-repeat: repeat; mask-repeat: repeat; }
+    .pj-out { display: none !important; } /* (18/12) no outline icons anywhere */
+    #v-home .f91 > .col.g32 > p:last-child { margin-top: -8px; } /* (18/12) 32 - 8 = 24 above "It’s not hard to imagine…" */
+    #v-home .text2 .f154 > .col.g24 { margin-top: -24px; } /* (18/12) 48 - 24 = 24 under "The brain is a complex system" */
+    #v-home .text2 .col.g24 > p.m { margin-top: 8px; } /* (18/12) 24 + 8 = 32 above "The salience network" */
+    #v-home .text3 .f166 > .col:first-child > p + p, #v-home .text3 p.src { margin-top: 40px; } /* 24 + 40 = 64, unchanged */
+    #v-home .f166 .iris { margin-top: 8px; } /* (18/12) 24 + 8 = 32 above "Iris Murdoch" */
+    #v-home .text3 .col.g64 > p.s.nowrap:last-child { margin-top: -40px; } /* (18/12) 64 - 40 = 24 above "It’s our job to find it." */
+    body.h1-col .footer::before { display: none !important; }
+    body.h1-col .footer > #fDay { display: none !important; }
+    body.h1-col .footer > a[data-nav]:not(#fDay) { position: absolute !important; left: var(--gc0, 20px) !important; width: auto !important; transform: none !important; translate: 0 calc(-1 * var(--sy, 0px)) !important; opacity: 1 !important; pointer-events: auto !important; transition: none !important;
+      padding: 0 !important; font-size: 220px !important; line-height: 200px !important; font-weight: 400; letter-spacing: -0.02em; text-box: trim-both cap alphabetic; text-align: left; }
+    /* 240 baseline to baseline (not the XL 200): with 200 the tail of a "p" touched the dot of the "i" below it */
+    body.h1-col .footer > a[data-nav="work"]:not(#fDay) { top: calc(var(--hb, 197px) + 200px - 0.727 * 220px) !important; left: calc(var(--gc11, 1760px) + var(--c, 138px)) !important; transform: translateX(-100%) !important; text-align: right; } /* (18/12) pillows on the right too, under SW, above index */ /* (18/12) 200 again, the XL line height: with index / contact moved to the right, no p sits above an i any more */
+    /* index and contact on the right, under SW, ending on the grid's right edge (18/12) */
+    body.h1-col .footer > a[data-nav="index"]:not(#fDay), body.h1-col .footer > a[data-nav="contact"]:not(#fDay) { left: calc(var(--gc11, 1760px) + var(--c, 138px)) !important; transform: translateX(-100%) !important; text-align: right; }
+    body.h1-col .footer > a[data-nav="index"] { top: calc(var(--hb, 197px) + 400px - 0.727 * 220px) !important; }
+    body.h1-col .footer > a[data-nav="contact"] { top: calc(var(--hb, 197px) + 600px - 0.727 * 220px) !important; }
+  }
+  /* character style XS (17/12): 8 / 12, Bold — the same on every breakpoint, never scales */
+  .xs { font-size: 8px !important; line-height: 12px !important; letter-spacing: -0.02em; font-weight: 700; }
+  /* image counter: mobile in the middle of the bottom band; desktop and tablet in the top link row, ending on column 10 (desktop) / 5 (tablet) */
+  #imgCount { position: fixed; z-index: 7; top: 10px; left: calc(var(--gc9, 75%) + var(--c, 138px)); transform: translate(-100%, -50%); pointer-events: none; color: #0a0a0a; }
+  @media (min-width: 601px) and (max-width: 1024px) { #imgCount { top: auto; bottom: 10px; left: var(--gc0, 20px); transform: translate(0, 50%); } } /* (18/12) tablet: at the bottom, in the white band with "show grid", starting on grid column 1 (XS) */
+  @media (min-width: 601px) and (max-width: 1024px) { /* (18/12) tablet, as on desktop: counter in S; one strip of fill icons over the whole width that wipes the photos away; "next →" at the end */
+    #imgCount { font-size: 14px !important; line-height: 21px !important; }
+    html.auto .pj-pats > div:not(:nth-child(5)) { display: none !important; }
+    html.auto .pj-pats > div:nth-child(5) { left: var(--gc0, 20px) !important; width: calc(100vw - var(--sbw, 0px) - 40px) !important; bottom: auto !important; height: max(calc(1366 * var(--u)), 100vh); }
+    html.auto .pj-pats > div:nth-child(5) img.tiled:not(.ink) { object-position: -99999px -99999px; background: var(--tile) left top / 13px 13px repeat; }
+    html.auto .pj-pats > div:nth-child(5) img.tiled.ink { -webkit-mask-image: var(--tile); mask-image: var(--tile); -webkit-mask-size: 13px 13px; mask-size: 13px 13px; -webkit-mask-repeat: repeat; mask-repeat: repeat; -webkit-mask-position: left top; mask-position: left top; }
+    html.auto .pj { height: calc((7256 + var(--np) * 1366) * var(--u) + max(calc(1366 * var(--u)), 100vh) + 100vh) !important; }
+    html.auto .pj.on::after, html.auto #v-home.on::after { display: none; } /* home too (18/12): the old 48 px white band at the end cut pillows / index */
+    html.auto .pj-next { display: flex; justify-content: space-between; position: absolute; z-index: 1; left: var(--gc0, 20px); right: 20px; bottom: 37px; white-space: nowrap; color: #0a0a0a; text-decoration: none; }
+    html.auto .pj-next > span { text-box: trim-both cap alphabetic; }
+  }
+  @media (min-width: 1025px) { #imgCount { top: auto; bottom: 10px; left: var(--gc0, 20px); transform: translate(0, 50%); font-size: 14px !important; line-height: 21px !important; } } /* (18/12) at the bottom, in the white band with "show grid", starting on grid column 1, in S (14 / 21 Bold) */
+  @media (min-width: 601px) { .footer > a[data-nav="contact"] { position: absolute !important; top: 50% !important; left: calc(var(--gc11, 1760px) + var(--c, 138px)) !important; width: auto !important; transform: translate(-100%, -50%) !important; text-align: right; } } /* (18/12) header 1: "contact" ends on the right edge of the last column (12 on desktop) */
+  @media (min-width: 601px) and (max-width: 1024px) { .footer > a[data-nav="contact"] { left: calc(var(--gc5, 864px) + var(--c, 140px)) !important; } } /* ...column 6 on tablet */ /* desktop (18/12): the counter in S (14 / 21 Bold), like the links of header 1 */
+  #imgCount[hidden] { display: none; }
+  /* header 1 (17/12): slides away while scrolling down, comes back as soon as you scroll up */
+  .footer > a:not(.to-top), .footer::before { transition: translate .3s ease, opacity .3s ease; }
+  body.h1-hide .footer > a:not(.to-top), body.h1-hide .footer::before { translate: 0 -40px; opacity: 0; pointer-events: none; }
+  @media (min-width: 601px) { body.h1-hide .footer > a:not(.to-top), body.h1-hide .footer::before { translate: none; opacity: 1; pointer-events: auto; } } /* desktop and tablet (18/12): header 1 always stays; only mobile hides it on scroll */
+  .grid { z-index: 1000 !important; } /* the red grid lies above everything (header, link rows, white bands, menus); it still lets every click through */
+  @media (max-width: 600px) { #imgCount { top: auto; bottom: 10px; left: var(--gc1, calc(125 * var(--u))); transform: translate(0, 50%); } } /* (18/12) starts on grid column 2 */
+  @media (min-width: 601px) { /* (18/12) desktop / tablet: in the bottom band, right-aligned, away from the browser's link bar at the bottom left: TO TOP ends on column 11 (tablet 5), the counter on column 10 (tablet 4) */
+    .footer .to-top { display: block; position: fixed; z-index: 7; top: auto; bottom: 10px; left: calc(var(--gc10, 1601.67px) + var(--c, 138px)); right: auto; width: auto; transform: translate(-100%, 50%); text-align: right; transition: opacity .2s; }
+    body.short .footer .to-top { display: none; }
+    body.on-home:not(.hint-off) .footer .to-top { opacity: 0; pointer-events: none; } /* at the very top of home, "scroll to explore" has that place; TO TOP comes with the first scroll */
+    #imgCount { left: calc(var(--gc9, 1443.33px) + var(--c, 138px)); transform: translate(-100%, 50%); }
+    @media (max-width: 1024px) { .footer .to-top { left: calc(var(--gc4, 690px) + var(--c, 140px)); } #imgCount { left: calc(var(--gc3, 543px) + var(--c, 140px)); } }
+    .footer { z-index: 7; } /* so TO TOP sits above the white bottom band (z 6) */
+  }
+  /* mobile bottom row (17/12): "show grid" and "TO TOP" on a white band fixed to the bottom of the screen, same as header 1 (32 px, words in the middle) */
+  @media (max-width: 600px) {
+    body::before { content: ''; position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; height: 20px; background: #fff; pointer-events: none; } /* solid under the words (24 px + the words), then a 32 px fade towards the middle of the page */
+    .footer { background: transparent !important; }
+    .footer::before { display: block !important; content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 0 !important; height: 20px !important; background: #fff !important; } /* (17/12) the words sit in the middle of the solid white (24 above and below), then a 24 px fade */
+    .header { z-index: 6 !important; } /* no fade any more: the link row stays above the header, so its links are always easy to tap */
+    .x-unused { pointer-events: none; } /* header 1: the same, fading downwards over 32 px; it ends exactly at the top of SW */
+    .grid-toggle:not(.anim-toggle), body:not(.on-home) .grid-toggle, .footer .to-top { top: auto !important; bottom: 10px !important; transform: translateY(50%) !important; }
+    .grid-toggle:not(.anim-toggle)::after, .footer .to-top::after { content: ''; position: absolute; left: -8px; right: -8px; top: -12px; bottom: -12px; } /* easy to tap */
+  } /* mobile pillows: the first pillow's box starts exactly on its spot, so its label is never cut at the top (whatever the header height) */
+  @media (max-width: 600px) { .footer { height: 20px !important; } .header .bar { padding-top: calc(20px + 9px - 20 * var(--u)) !important; } /* (17/12) header 1 like desktop: a 20 px white band with the 14 px words in the middle; SW stays 8 px under it */ /* (17/12) header 1 like desktop: a 20 px white band with the 14 px words in the middle; SW stays 8 px under it */ /* (17/12) header 1: 24 px above and below the words (10.2 = cap height of 14 px); SW stays 8 px under the band */ /* the top of SW sits 8 px under the white link row: header top 20 + 12 = the row's 32, + 9 (the letters start 1 px above their box) */ .header { z-index: 6; } } /* mobile link row (17/12): 32 px band, the words in the middle; SW and the title moved up (54 → 36) and sit above the white band, so no font (e.g. iPhone's Helvetica Neue) can cut the top of SW */
+  @media (max-width: 600px) { #hLogo { font-size: 96px !important; line-height: 32.1px !important; } #hTitle { font-size: 24px !important; line-height: 32.1px !important; } }
+  @media (max-width: 1024px) { .footer a, .grid-toggle { font-size: 14px !important; line-height: 21px !important; } }
+  /* tablet: auto layout on every page (17/12) — sizes in Figma px, the 6 columns stretch; header, footer and grid sit in the same place on every page.
+     Project pages keep their own scaled layout inside the page (--u on .pj). */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    html.auto body { --u: 1px; --c: calc((100vw - var(--sbw, 0px) - 140px) / 6); }
+    html.auto body .footer a { width: var(--c); }
+    html.auto .header .bar { align-items: flex-end; }
+    html.auto .ix { width: calc(100% - 40px); }
+    html.auto .ix li span:first-child { width: calc(var(--c) + 20px); } /* names on column 2 */
+    html.auto .pj { --u: calc((100vw - var(--sbw, 0px)) / 1024); }
+    /* project photos: square, from the left to the right edge of the grid, scaling with the window; never taller than the space between header and footer (then they stay on column 1) */
+    html.auto .pj { --S: var(--pjS, min(calc(100vw - var(--sbw, 0px) - 40px), calc(100vh - var(--hb, 0px) - var(--fb, 0px) - 40px))); }
+    html.auto .pj-lay.ph { left: var(--pjL, 20px) !important; width: var(--S) !important; } /* centred on the grid: 6, 4 or 2 middle columns (setFrame) */
+    html.auto .pj-lay.ph .pj-stick { width: var(--S) !important; height: var(--S) !important; top: calc(var(--hb, 0px) + max(0px, (100vh - var(--hb, 0px) - var(--fb, 0px) - var(--S)) / 2)); }
+  }
+  @media (min-width: 601px) and (max-width: 780px) { html.auto .ix li span:first-child { width: calc(2 * (var(--c) + 20px)); } } /* narrow tablet: one column is too narrow for a 48 px number, the names start on column 3 */
+  /* ===== PILLOWS, DESKTOP (17/12): a 3:2 preview over 6 grid columns (4–9), centred, fixed between header and footer;
+     each pillow's box is a window onto that spot, so the next one comes over the previous (like mobile) ===== */
+  @media (min-width: 1025px) {
+    html.auto #v-work { --W: min(calc(6 * var(--c) + 100px), calc((100vh - var(--hb, 0px) - var(--fb, 0px) - 60px) * 1.5)); --H: calc(var(--W) * 2 / 3);
+      --lbH: 20px; --plT: calc(var(--hb, 0px) + max(0px, (100vh - var(--hb, 0px) - var(--fb, 0px) - var(--H) - var(--lbH)) / 2)); /* --lbH: the two-line label */
+      --plL: calc((100vw - var(--sbw, 0px) - var(--W)) / 2); padding-top: var(--plT); padding-bottom: 0; } /* the first pillow starts on the spot */
+    html.auto #v-work .pat { position: relative !important; top: auto !important; height: calc(var(--H) + var(--lbH) + 200px); clip-path: inset(0); background: #fff; } /* label + H to come in, 200 where the whole pillow stays */
+    html.auto #v-work .pat:last-child { height: max(calc(var(--H) + var(--lbH) + 200px), calc(100vh - var(--plT))); }
+    html.auto #v-work .pat:hover .strip::after { opacity: 0; } /* hover only on the pillow itself, not anywhere in its scroll area */
+    html.auto #v-work .pat .strip:hover::after { opacity: .15; } /* the last one is never cut at the end */
+    html.auto body #v-work #patterns .footnote { position: fixed; top: var(--plT); left: var(--plL); width: var(--W) !important; max-width: none; padding: 0 !important; height: var(--lbH); } /* the label sits over the image (centre, columns 4–9), one line */
+    html.auto body #v-work #patterns .footnote .data { gap: 0; }
+    html.auto body #v-work #patterns .footnote .data > span { width: calc(var(--c) + 20px) !important; padding-right: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* columns 4, 5, 6 (cut with … when too long); "view" ends on column 9 */
+    html.auto body #v-work #patterns .footnote .data > span:nth-child(2) { width: calc(3 * (var(--c) + 20px)) !important; } /* "name" gets three columns, so "type" starts on column 7 (where "content" was) */
+  }
+  #v-work .footnote .data > span:first-child, #v-work .footnote .data > span:nth-child(4) { display: none !important; } /* pillows: no "Information" and no "content" (17/12) */
+  @media (min-width: 601px) and (max-width: 1024px) { html.auto body #v-work #patterns .footnote .data > span:nth-child(2) { width: calc(2 * (var(--c) + 20px)) !important; } } /* tablet: "type" on column 4, where "content" was */
+  html.auto body #v-work #patterns .footnote .data > span:nth-child(3) { width: auto !important; overflow: visible; text-overflow: clip; } /* "type" is never cut with …: it takes the room it needs */ /* pillows (17/12): no "Information"; "name" takes its place, then type and content */
+  @media (min-width: 1025px) {
+    html.auto #v-work .pat > .strip { position: fixed; top: calc(var(--plT) + var(--lbH)); left: var(--plL); width: var(--W) !important; height: var(--H) !important; margin: 0; }
+  }
+  /* contact (17/12): "send me an email" + a box to write in; "send" opens the visitor's mail app with the text, to jsalasidis@gmail.com */
+  .ct-form { position: fixed; z-index: 1; left: calc((100vw - var(--sbw, 0px)) / 2); top: calc(var(--hb, 0px) + (100vh - var(--hb, 0px) - var(--fb, 0px)) / 2); transform: translate(-50%, -50%); /* in the middle between the header and the bottom (mobile: "show grid") */ width: min(480px, calc(100vw - var(--sbw, 0px) - 40px)); display: flex; flex-direction: column; gap: 16px; }
+  .ct-form .ct-msg { display: block; width: 100%; height: 220px; padding: 12px; border: 1px solid #bdbdbd; border-radius: 0; background: #fff; color: #0a0a0a; font: 400 14px/1.4 var(--font); letter-spacing: -0.02em; resize: vertical; outline: none; }
+  .ct-form .ct-msg::placeholder { color: #808080; }
+  .ct-form .ct-msg:focus { border-color: #0a0a0a; }
+  .ct-form .ct-send { position: static; height: 46px; }
+  /* project pages (17/12): while the menu of the other projects is open, the project's colour lies over the page at 15% (under the header and the menu) */
+  .pj.on::before { content: ''; position: fixed; inset: 0; z-index: 4; background: var(--pc, #0a0a0a); opacity: 0; pointer-events: none; transition: opacity .3s ease-out; }
+  body:has(.pmenu.open) .pj.on::before { opacity: .15; }
+  body.on-project::after { content: ''; position: fixed; inset: 0; z-index: 4; background: #fff; opacity: 0; pointer-events: none; transition: opacity .3s ease-out; } /* plus white at 15% over the colour */
+  body.on-project:has(.pmenu.open)::after { opacity: .3; }
+  body.on-project:has(.pmenu.open) .header { mix-blend-mode: normal; } /* while the menu is open the header is plain black, not negative */
+  body.on-project:has(.pmenu.open) .header, body.on-project:has(.pmenu.open) .header a, body.on-project:has(.pmenu.open) .header button, body.on-project:has(.pmenu.open) .header .bar > * { color: #0a0a0a; }
+  /* pillows (17/12): hovering the image also turns its label (name · type · content · view) to the project's colour, full strength */
+  @media (min-width: 601px) and (hover: hover) {
+    #v-work .footnote, #v-work .footnote a { transition: color .25s ease; }
+    #v-work .pat:has(.strip:hover) .footnote, #v-work .pat:has(.strip:hover) .footnote a { color: var(--pc, #0a0a0a); }
+  }
+  /* pillows: as the window gets narrower the image locks to the next outer columns instead of shrinking much (17/12)
+     desktop: ≥ 1700 columns 4–9 (6) · 1400–1699 columns 3–10 (8) · 1025–1399 columns 2–11 (10); tablet: ≥ 900 columns 2–5 (4) · 601–899 columns 1–6 (6) */
+  @media (min-width: 1400px) and (max-width: 1699px) { html.auto #v-work { --W: min(calc(8 * var(--c) + 140px), calc((100vh - var(--hb, 0px) - var(--fb, 0px) - 60px) * 1.5)) !important; } }
+  @media (min-width: 1025px) and (max-width: 1399px) { html.auto #v-work { --W: min(calc(10 * var(--c) + 180px), calc((100vh - var(--hb, 0px) - var(--fb, 0px) - 60px) * 1.5)) !important; } }
+  @media (min-width: 601px) and (max-width: 899px) { html.auto #v-work { --W: min(calc(6 * var(--c) + 100px), calc((100vh - var(--hb, 0px) - var(--fb, 0px) - 60px) * 1.5)) !important; } }
+  /* ===== PILLOWS, TABLET (17/12): like desktop — a 3:2 preview over 4 grid columns (2–5), centred, fixed between header and footer;
+     the label in one line over the image (name · type · content on columns 2, 3, 4, "view" on the right edge of column 5) ===== */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    html.auto #v-work { --W: min(calc(4 * var(--c) + 60px), calc((100vh - var(--hb, 0px) - var(--fb, 0px) - 60px) * 1.5)); --H: calc(var(--W) * 2 / 3);
+      --lbH: 20px; --plT: calc(var(--hb, 0px) + max(0px, (100vh - var(--hb, 0px) - var(--fb, 0px) - var(--H) - var(--lbH)) / 2));
+      --plL: calc((100vw - var(--sbw, 0px) - var(--W)) / 2); padding-top: var(--plT); padding-bottom: 0; }
+    html.auto #v-work .pat { position: relative !important; top: auto !important; height: calc(var(--H) + var(--lbH) + 200px); clip-path: inset(0); background: #fff; }
+    html.auto #v-work .pat:last-child { height: max(calc(var(--H) + var(--lbH) + 200px), calc(100vh - var(--plT))); }
+    html.auto #v-work .pat:hover .strip::after { opacity: 0; }
+    html.auto #v-work .pat .strip:hover::after { opacity: .15; }
+    html.auto body #v-work #patterns .footnote { position: fixed; top: var(--plT); left: var(--plL); width: var(--W) !important; max-width: none; padding: 0 !important; height: var(--lbH); }
+    html.auto body #v-work #patterns .footnote .data { gap: 0; }
+    html.auto body #v-work #patterns .footnote .data > span { width: calc(var(--c) + 20px) !important; padding-right: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html.auto #v-work .pat > .strip { position: fixed; top: calc(var(--plT) + var(--lbH)); left: var(--plL); width: var(--W) !important; height: var(--H) !important; margin: 0; }
+  } /* the link row and "show grid" stay 14 px on every page (they scaled on the tablet pages without auto layout) */
+
+  /* =====================================================================
+     TABLET — "… (Tablet)" frames, 1024 × 1366
+     1 design px = 100vw / 1024; XL 120/109, M 48/57, P 24/32.1, S 14/21; 6-column grid
+     ===================================================================== */
+  @media (max-width: 1024px) {
+    :root { --u: calc(100vw / 1024); }
+    .xl { font-size: calc(120 * var(--u)); line-height: calc(109 * var(--u)); }
+    .s { font-size: max(11px, calc(14 * var(--u))); }
+    .ind { text-indent: calc(168 * var(--u)); }
+    .header .bar { height: calc(85 * var(--u)); }
+    .footer { height: calc(48 * var(--u)); }
+    .footer a { width: calc(148 * var(--u)); }
+    .grid-toggle { left: auto; right: calc(20 * var(--u)); top: auto; bottom: calc(24 * var(--u)); text-align: right; } /* centred in the 48px footer bar */ /* right edge of tablet column 6 */
+    .grid-toggle.anim-toggle { left: auto; right: calc(187.33 * var(--u)); } /* right edge of tablet column 5 */
+
+    /* home becomes one flowing column, same content and order as desktop */
+    #v-home.page { height: auto; padding-bottom: calc(440 * var(--u)); } /* 200 + 240 extra scroll at the end */
+    #v-home .abs { position: relative; top: auto; left: auto; width: 100%; }
+    #v-home .bg-icon { display: none; }
+    #v-home .intro { padding-top: calc(145 * var(--u)); }
+    #v-home .f150 { width: 100%; }
+    #v-home [style*="width"] { width: auto !important; max-width: 100%; }
+    #v-home .nowrap { white-space: normal; }
+    #v-home .patterns { margin-top: calc(220 * var(--u)); width: 100%; }
+    .footnote { width: 100%; padding: 0 calc(20 * var(--u)); height: calc(20 * var(--u)); }
+    .strip { height: calc(73.6 * var(--u)); }
+    .footnote .data > span { width: calc(148 * var(--u)); overflow: hidden; text-overflow: ellipsis; }
+    .strip { width: 100%; }
+    #v-home .text2 { height: auto; margin-top: calc(160 * var(--u)); gap: calc(48 * var(--u)); }
+    .tips { width: 100%; flex-wrap: wrap; row-gap: calc(32 * var(--u)); }
+    .tips p, .tips p:last-child { width: calc((100% - 20 * var(--u)) / 2); }
+    .right { justify-content: flex-start; padding: 0; }
+    #v-home .anim { height: calc(1366 * var(--u)); left: 0; padding: 0; margin-top: calc(110 * var(--u)); }
+    #v-home .text3 { height: auto; padding-bottom: calc(160 * var(--u)); }
+    .row-between { width: 100%; flex-direction: column; gap: calc(20 * var(--u)); }
+    #v-home .tind { text-indent: calc(168 * var(--u)); }
+    .footnote .data .fl { display: none; } .footnote .data .fs { display: inline; }
+    /* text 3 per "Home - 1024x" (Frame 166) */
+    #v-home .text3 .gutter { visibility: hidden; }
+    #v-home .text3 .f166 > .col:first-child > p.m { text-indent: calc(168 * var(--u)); }
+    #v-home .text3 .row-between { flex-direction: row; gap: calc(188 * var(--u)); padding: calc(24 * var(--u)) 0; }
+    #v-home .text3 .row-between .s { width: calc(480 * var(--u)) !important; flex-shrink: 0; }
+    #v-home .text3 .two { flex-direction: row !important; flex-wrap: nowrap !important; gap: calc(20 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(21 * var(--u)); font-weight: 700; padding-top: calc(24 * var(--u)); }
+    #v-home .text3 .two p:first-child { width: calc(482 * var(--u)) !important; }
+    #v-home .text3 .two p:last-child { width: calc(490 * var(--u)) !important; }
+    #v-home .text3 .two .ind { text-indent: calc(168 * var(--u)); }
+    .two { flex-direction: column; gap: calc(32 * var(--u)); }
+
+    /* inner pages: same structure, tablet positions */
+    #v-manifesto, #v-index, #v-contact, #v-submit { --h: 1366 !important; }
+    #v-thoughts { --h: 2540 !important; }
+    .sb-mail { width: calc(440 * var(--u)); height: calc(48 * var(--u)); }
+    .mf { top: calc(242 * var(--u)); }
+    .mf li { height: calc(140 * var(--u)); margin-bottom: calc(24 * var(--u)); padding: 0 calc(32 * var(--u)); }
+    .th { top: calc(297 * var(--u)); }
+    .th .nums { left: auto; right: calc(20 * var(--u)); padding-top: 0; }
+    .th .nums a { padding-top: calc(10 * var(--u)); }
+    .ix { top: calc(297 * var(--u)); width: calc(984 * var(--u)); }
+    .ix li { margin-bottom: calc(48 * var(--u)); }
+    .ix li span:first-child { width: calc(167.33 * var(--u)); } /* tablet: column 2 */
+    .ct-btn, .sb { top: calc(683 * var(--u)); }
+
+    /* project page: "Project 1 - 1024x" frame */
+    .pj { height: calc((7256 + var(--np) * 1366) * var(--u) + 100vh + 2px); }
+    .pj-out { display: none; }
+    .pj .t-only { display: block; }
+    .pj-title { left: calc(38 * var(--u)); top: calc(709 * var(--u)); width: calc(315 * var(--u)); }
+    .pj-body { left: calc(529 * var(--u)); top: calc(800 * var(--u)); width: calc(457 * var(--u)); }
+    .pj-lay { top: calc(var(--ty) * var(--u)); left: calc(var(--tx) * var(--u)); bottom: auto; width: calc(484 * var(--u)); }
+    .pj-stick { position: static; margin: 0; width: calc(484 * var(--u)) !important; height: calc(484 * var(--u)) !important; }
+    /* the two columns of big icons stick (Figma "NESTED" frames: left from 1297, right from 2788) until the photo section at 4371 */
+    .pj-lay.tst { top: calc(var(--tt) * var(--u)); bottom: 0; height: auto; z-index: 1; } /* they stay stuck to the end of the page */
+    .pj-lay.tst .pj-stick { position: -webkit-sticky; position: sticky; top: calc(var(--ts) * var(--u) + var(--hb, 0px) + max(0px, ((100vh - var(--hb, 0px) - var(--fb, 0px)) - 970 * var(--u)) / 2)); margin-top: calc(var(--to) * var(--u)); } /* each pair sticks to the top of the screen, one icon under the other */
+    /* the statue photo also sticks to the top of the screen, from where it starts to the end of the page; the pattern columns pass over it */
+    .pj-lay.ph { bottom: 0; height: auto; z-index: 2; } /* passes over the stuck icons */
+    .pj-pats > div { z-index: 3; } /* strips pass over the photo */
+    .pj-lay.ph .pj-stick { position: -webkit-sticky; position: sticky; top: calc(1 * var(--u) + var(--hb, 0px) + max(0px, ((100vh - var(--hb, 0px) - var(--fb, 0px)) - 970 * var(--u)) / 2)); } /* tablet: the 2 × 2 icon block (970 tall) and the photo sit in the middle between the header and the footer */ /* photo 968 (x 28) centred on the 2 × 2 block of big icons (18–1006 × 0–970) */
+    .pj-lay.ph { width: calc(968 * var(--u)); } .pj-lay.ph .pj-stick { width: calc(968 * var(--u)) !important; height: calc(968 * var(--u)) !important; }
+    .pj-lay.ph.free .pj-photo { object-fit: cover; object-position: var(--crop, 50% 50%); } /* non-square photos are cropped to the square frame; the crop point is chosen in the admin */
+    .pj-pats > div { left: calc(var(--tx) * var(--u)) !important; top: calc((var(--ty) + var(--np) * 1366) * var(--u)) !important; width: calc(148 * var(--u)); }
+    .pj-pats > div:nth-child(n+7) { display: none; }
+    .pj-pats img { height: max(calc(1366 * var(--u)), 100vh); }
+  }
+
+  /* =====================================================================
+     MOBILE — "… (Mobile)" frames, 440 × 956
+     1 design px = 100vw / 440; "0.236" 96px left, page name 24px right; body 24/32; 4-column grid
+     ===================================================================== */
+  @media (max-width: 600px) {
+    :root { --u: calc(100vw / 440); }
+    .m, .p { font-size: calc(24 * var(--u)); line-height: calc(32.1 * var(--u)); } /* Figma: Paragraph 24 / 32.1 */
+    .m.mob48, .mob48 { font-size: calc(40 * var(--u)); line-height: calc(47.5 * var(--u)); letter-spacing: -0.02em; font-weight: 400; } /* Figma: M (Mob) 40 / 47.5 Regular (same ratio as M 48/57) */
+    .s { font-size: max(11px, calc(14 * var(--u))); line-height: calc(21 * var(--u)); } /* Figma: S 14 / 21 */
+    .grid-toggle { line-height: normal; } /* Figma: show grid = 14 / auto */
+    .ind { text-indent: calc(65 * var(--u)); }
+    .m-home .ind { text-indent: var(--gind, calc(105 * var(--u))); }
+    .m-home .col2 { padding-left: var(--gind, calc(105 * var(--u))); text-indent: 0; }
+    .m-home .out1 { padding-left: var(--gind, calc(105 * var(--u))); text-indent: calc(-1 * var(--gind, calc(105 * var(--u)))); } /* first line on column 1, the following lines on column 2 */ /* the whole paragraph starts on grid column 2 */
+    .m-home .hang { padding-left: var(--gind, calc(105 * var(--u))); text-indent: calc(-1 * var(--gind, calc(105 * var(--u)))); } /* the four tips: first line on column 1, the following lines on column 2 */
+    .m-home :not(.hang) + .hang, .m-home .hang + :not(.hang) { margin-top: calc(48 * var(--u)); } /* twice the usual 24 px space above and below the block of tips */ /* mobile home: indented first lines start exactly on grid column 2 (--gind from snapGrid) */
+    .m-home .hang + .ttl { margin-top: calc(72 * var(--u)); } /* a title right after the tips: 48 + 24 more */
+
+    .header .bar { height: auto; padding: calc(54 * var(--u)) calc(20 * var(--u)) 0; align-items: flex-end; }
+    #hLogo { order: -1; font-size: calc(96 * var(--u)); line-height: calc(32.1 * var(--u)); } /* Figma: Titles (mob) 96 / 32.1 */
+    #hTitle { font-size: calc(24 * var(--u)); line-height: calc(32.1 * var(--u)); } /* Figma: Paragraph 24 / 32.1 */
+    .header .close { font-size: calc(72 * var(--u)); }
+
+    /* footer: one fixed row at the top, above "0.236" — 20px side margins, 16px between the links */
+    .footer { position: fixed; top: calc(20 * var(--u)); bottom: auto; left: 0; width: 100%; height: auto; display: flex; flex-direction: row; align-items: center; gap: calc(16 * var(--u)); padding: 0 calc(20 * var(--u)); background: #fff; } /* the whole link row sits on solid white */
+    .footer { height: calc(20 * var(--u)); padding: 0; }
+    .footer { top: 0; height: calc(60 * var(--u)); } /* same centre line as before (30 from the top); the white band (::before) sits around the text */ /* white band behind the link row: same centre line as before (30 from the top) */
+    .footer a { display: block; width: auto; padding: 0; position: absolute; top: 50%; transform: translateY(-50%); } /* left: set on the grid columns by snapGrid() */
+    .footer .to-top { display: block; position: fixed; z-index: 7; top: auto; bottom: calc(40 * var(--u)); left: auto; right: calc(20 * var(--u)); transform: none; text-align: right; } /* bottom right, right-aligned like "contact"; snapped by snapGrid() */
+    body.short .footer .to-top { display: none; }
+    /* mobile project pages: header and footer stay plain black; the fill icon is the negative one —
+       it passes in front of the text and inverts it (white icon + difference blend); the photos pass in front of it */
+    body.on-project .header, body.on-project .footer { mix-blend-mode: normal; }
+    body.on-project .header, body.on-project .header a, body.on-project .header button, body.on-project .header .bar > *, body.on-project .footer a { color: #0a0a0a; }
+    .pj-lay.f2 { z-index: 2 !important; mix-blend-mode: difference; pointer-events: none; } /* in front of the text (z 1), behind the photos */
+    .pj-lay.ph { z-index: 3 !important; } .pj-pats { z-index: 4 !important; }
+    .pj-lay.f2 img { filter: invert(1); }
+    body:not(.short) { padding-bottom: calc(160 * var(--u)); } /* room at the end of long pages (the toggles sit there) */
+    .grid-toggle { transform: none; left: calc(20 * var(--u)); right: auto; text-align: left; bottom: calc(40 * var(--u) + 16px + 0.7277em); } /* 0.7277em = height of the trimmed text line */
+    .grid-toggle.anim-toggle { left: calc(20 * var(--u)); right: auto; bottom: calc(40 * var(--u)); } /* under show grid, 16px apart */
+    .grid-toggle:not(.anim-toggle), body:not(.on-home) .grid-toggle { bottom: calc(40 * var(--u)); } /* no animations button anywhere (17/12): show grid sits at the bottom */
+  }
+  .grid-toggle.anim-toggle { display: none !important; } /* "animations on/off" removed from every breakpoint (17/12) */
+  @media (max-width: 600px) {
+
+    /* home: the mobile composition replaces the desktop one */
+    #v-home.page { height: auto; padding: 0; }
+    #v-home > :not(.m-home) { display: none !important; }
+    .m-home { display: block; padding: calc(175 * var(--u)) calc(20 * var(--u)) 0; }
+    .m-home > * + * { margin-top: calc(24 * var(--u)); }
+    .m-home .ttl { font-weight: 700; font-size: calc(24 * var(--u)); line-height: calc(32.1 * var(--u)); letter-spacing: -0.02em; } /* Figma: Paragraph, Bold */
+    .m-home .ttl + :not(.ttl) { margin-top: calc(48 * var(--u)); } /* the space after every title: 48 */
+    .m-home > .ttl { margin-top: calc(72 * var(--u)); } .m-home > .ttl.pad30 { padding-top: calc(90 * var(--u)); } /* the space above every title ×3 (24 → 72; the first title 24 + 30 → 72 + 90) */
+    .m-home .top { height: calc(576 * var(--u)); display: flex; align-items: center; }
+    .m-home .top img { width: calc(400 * var(--u)); height: calc(400 * var(--u)); }
+    .m-home .ic { display: flex; align-items: center; }
+    .m-home .ic img, .m-home .ic .tiles { width: calc(256 * var(--u)); height: calc(256 * var(--u)); }
+    .m-home .tiles { background-position: 0 0; background-size: calc(256 * var(--u) / 7); background-repeat: repeat; }
+    .m-home .info { display: grid; grid-template-columns: calc(212 * var(--u)) 1fr auto; align-items: center; height: calc(20 * var(--u)); }
+    .m-home .info + .info { margin-top: calc(48 * var(--u)); }
+    .m-home .mstick { position: static; } /* mobile: no text is sticky */ .m-home .mstick > p + p { margin-top: calc(24 * var(--u)); }
+    .m-home :not(.info) + .info { padding-top: calc(80 * var(--u)); box-sizing: content-box; } /* 80px above the "Rich in love" table */
+    .m-home .info a { text-decoration: none; }
+    .m-home .after-info { margin-top: calc(93 * var(--u)); }
+
+    /* inner pages, mobile positions */
+    #v-manifesto, #v-index, #v-contact, #v-submit { --h: 748 !important; }
+    #v-index { --h: 900 !important; } /* mobile index: taller than the screen, so it scrolls a bit */ #v-thoughts { --h: 916 !important; }
+    .header #hClose { order: -1; margin-left: 0; height: calc(96 * var(--u)); line-height: calc(96 * var(--u)); }
+    body.closing #hTitle { margin-left: auto; transform: translateY(calc(-27 * var(--u))); }
+    .header .close { font-size: calc(84 * var(--u)); }
+    .sb-mail { width: calc(400 * var(--u)); height: calc(48 * var(--u)); }
+    .mf { top: calc(274 * var(--u)); }
+    .mf li { height: auto; min-height: calc(68 * var(--u)); margin: 0; padding: calc(18 * var(--u)) calc(33 * var(--u)); } /* the bar grows when a line wraps */
+    .mf li::after { top: calc(12 * var(--u)); bottom: calc(12 * var(--u)); left: calc(20 * var(--u)); right: calc(20 * var(--u)); }
+    .th { top: calc(204 * var(--u)); }
+    .th .cat { top: calc(var(--my) * var(--u)); }
+    .th .nums { left: auto; right: calc(20 * var(--u)); width: auto; }
+    .th .nums a { position: absolute; right: 0; left: auto; width: auto; height: auto; padding: 0; top: calc(var(--my) * var(--u)); white-space: nowrap; }
+    .ix { top: calc(204 * var(--u)); left: calc(20 * var(--u)); width: calc(400 * var(--u)); }
+    .ix li { font-size: calc(24 * var(--u)); height: calc(17 * var(--u)); line-height: calc(32.1 * var(--u)); margin-bottom: calc(56 * var(--u)); } /* Figma: Paragraph 24 / 32.1 */
+    .ix li span:first-child { width: calc(105 * var(--u)); } /* mobile: column 2 */
+    .ix .dk { display: none; } .ix .mo { display: inline; }
+    .ct-btn, .sb { top: calc(478 * var(--u)); }
+
+    /* project page: one stacked column */
+    .pj { --u: calc(100vw / 440); height: auto; flex-direction: column; gap: 0; padding: calc(327 * var(--u)) calc(20 * var(--u)) calc(100 * var(--u)); }
+    /* on opening, the icon ends as far above "show grid" as "show grid" is above the bottom of the screen:
+       icon bottom = screen − 40 (toggle offset) − 0.7277em (toggle text) − 40; icon 400 tall. Never above where it later sticks (182.75). */
+    .pj { --icT: calc(var(--hb, calc(143.84 * var(--u))) + max(0px, ((100vh - var(--hb, 0px) - var(--fb, 0px)) - 400 * var(--u)) / 2)); padding-top: var(--icT); padding-bottom: calc(100vh - 140 * var(--u)); padding-bottom: calc(100lvh - 140 * var(--u)); } /* extra scroll at the end: after the strip has passed, the photos scroll fully off the top and the icon shows again */
+    /* mobile: icon and photos in the middle between "SW" and "show grid" */
+    .pj > * { position: relative !important; left: auto !important; top: auto !important; bottom: auto !important; width: 100% !important; grid-column: 1; }
+    .pj.on { display: grid; grid-template-columns: 100%; grid-template-rows: calc(552 * var(--u)) auto auto; } /* row 1: icon 400 + 152 gap · row 2: text · row 3: photo + strip */
+    /* "Project 1 - 440x956": fill icon, text, photo, one pattern column */
+    .pj-out, .pj-title, .pj-lay, .pj .t-only { display: none; }
+    /* the fill icon scrolls up, sticks to the top of the screen and stays for the whole page; text, photo and strip scroll over it */
+    .pj-lay.tst { height: auto; }
+    .pj-lay.tst .pj-stick { margin-top: 0; }
+    .pj-lay.f2 { display: block; grid-row: 1 / -1; z-index: 0; }
+    .pj-lay.f2 .pj-stick { position: fixed; top: var(--icT); left: calc(20 * var(--u)); width: calc(400 * var(--u)) !important; height: calc(400 * var(--u)) !important; } /* fixed where it opens: as far above "show grid" as "show grid" is above the bottom */
+    .pj-body { grid-row: 2; z-index: 1; margin-top: 0; gap: calc(32 * var(--u)); }
+    .pj-body p { font-size: calc(24 * var(--u)); line-height: calc(32.1 * var(--u)); font-weight: 400; text-indent: 0; }
+    .pj-body p:last-child { display: none; }
+    /* the photo scrolls up, sticks just under the header and stays to the end; the pattern strip scrolls up over it */
+    .pj-lay.ph { display: block; grid-row: 3; margin-top: calc((24 + var(--k) * 700) * var(--u)); /* 700 per photo: 500 to come in + 200 where the whole photo stays */ height: auto !important; z-index: 1; } /* extra photos: 424 = 400 + 24 further down each */
+    .pj-stick { position: static; margin: 0; width: 100% !important; height: auto !important; aspect-ratio: 1; }
+    .pj-lay.ph { clip-path: inset(0); } /* fixed position: each photo's box is a window onto the same fixed spot, so the next photo wipes over the previous while scrolling */
+    .pj-lay.ph .pj-stick { aspect-ratio: auto; position: fixed; top: calc(var(--hb, calc(143.84 * var(--u))) + max(0px, ((100vh - var(--hb, 0px) - var(--fb, 0px)) - 500 * var(--u)) / 2)); left: calc(20 * var(--u)); width: calc(400 * var(--u)) !important; height: calc(500 * var(--u)) !important; } /* 4:5 like an Instagram post (400 × 500), centred between "SW" and "show grid" */ /* every photo 400 × 400 (1:1) */ /* bottom of "0.236" (143.84) + the gap between the footer row and "0.236" (38.91) */
+    .pj-lay.ph .pj-photo { object-fit: cover; object-position: 60% 100%; }
+    .pj-lay.ph.free .pj-photo { object-fit: cover; object-position: var(--crop, 50% 50%); } /* non-square photos: cropped to a 400 × 400 square at the point chosen in the admin */
+    .pj-pats { grid-row: 3; display: block; z-index: 2; margin-top: calc((24 + 700 + var(--np) * 700) * var(--u)); height: calc(800 * var(--u)); } /* scrolls normally, passing over the pinned photo */
+    .pj-pats > div { position: relative !important; left: auto !important; top: auto !important; bottom: auto !important; width: calc(139 * var(--u)) !important; height: 100%; }
+    .pj-pats > div:nth-child(n+2) { display: none; }
+    .pj-pats img { position: static; height: calc(800 * var(--u)); }
+  }
+  .toast { position: fixed; z-index: 8; left: 50%; bottom: calc(90 * var(--u)); transform: translateX(-50%); background: #0a0a0a; color: #fff; padding: 10px 16px; font: 700 13px/1.3 var(--font); opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  /* ===== DESKTOP AUTO LAYOUT (experiment): sizes stay at Figma px, the 12 columns stretch with the window ===== */
+  @media (min-width: 1025px) {
+    html.auto { --u: 1px; --c: calc((100vw - var(--sbw, 0px) - 260px) / 12); }
+    html.auto .abs, html.auto .patterns, html.auto .f150, html.auto .tips, html.auto .strip { width: 100%; }
+    html.auto .footnote { width: 100%; }
+    html.auto .row-between { width: 100%; }
+    html.auto #v-home [style*="width"] { max-width: 100%; }
+    html.auto .tips p, html.auto .tips p:last-child { width: calc(3 * var(--c) + 40px); }
+    html.auto .footer a, html.auto .footnote .data > span { width: calc(2 * var(--c) + 20px); }
+    html.auto .footnote .data > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html.auto .ix { width: calc(100% - 40px); }
+    html.auto .ix li span:first-child { width: calc(var(--c) + 20px); }
+    html.auto .th .nums { left: calc(20px + 11 * (var(--c) + 20px)); width: var(--c); }
+    /* projects: photos and big icons on 6 columns each side */
+    html.auto .pj-lay.ph, html.auto .pj-lay.f1, html.auto .pj-lay.f2 { width: calc(6 * var(--c) + 100px) !important; }
+    html.auto .pj-lay.ph:not(.at-right), html.auto .pj-lay.f2 { left: 20px !important; }
+    html.auto .pj-lay.ph.at-right, html.auto .pj-lay.f1 { left: calc(20px + 6 * (var(--c) + 20px)) !important; }
+    html.auto .pj-lay.ph .pj-stick { --pw: calc(6 * var(--c) + 100px); }
+    html.auto .pj-lay.f1 .pj-stick, html.auto .pj-lay.f2 .pj-stick { --fit: min(928px, calc(6 * var(--c) + 100px), calc((100vh - var(--hb, 0px) - var(--fb, 0px)) - 40px)); margin-left: calc((6 * var(--c) + 100px - var(--fit)) / 2) !important; }
+    html.auto .pj-body { left: calc(20px + 6 * (var(--c) + 20px)); width: calc(6 * var(--c) + 100px); }
+    html.auto .pj-pats > div { left: calc(20px + var(--k) * (var(--c) + 20px)) !important; width: var(--c); }
+    /* home: the sections follow each other (no fixed positions), with the Figma gaps between them */
+    html.auto #v-home.page { height: auto; }
+    html.auto #v-home .intro, html.auto #v-home .patterns, html.auto #v-home .text2, html.auto #v-home .anim, html.auto #v-home .text3 { position: relative; top: auto; }
+    html.auto #v-home .intro { margin-top: -10px; padding-top: calc(var(--hb, 197px) + 64px - 60px); } /* 64 px (16 × 4) from the bottom of the header to the top of the first line (the page above the intro and its .pad30 add 60) */
+    html.auto #v-home .bg-icon { display: none; } /* the big background icon behind the first texts is removed on desktop */
+    html.auto .grid-toggle.anim-toggle { display: none; } /* nothing animates on desktop any more, so "animations on/off" goes too */
+    html.auto #v-home .text2 { margin-top: -12px; height: auto; min-height: 0; justify-content: flex-start; } /* (18/12) 48 px (was 160) between the end of section 1 and the start of section 2 (the intro ends 40 below its text, the gutter adds 20) */
+    html.auto #v-home .anim { display: none; } /* the looping icon between the texts is removed on desktop; text 3 follows text 2 with the same 320 gap */
+    html.auto #v-home .text3 { margin-top: -24px; height: auto; min-height: 0; padding-bottom: 76px; } /* (18/12) 128 px from section 2 (was 160) */ /* 160 px from section 2 to section 3 (68 below the tips + 8 + gutter 20 + gap 64), and 160 px after it to the end of the page */
+    /* header: the big title and SW are display type — they get smaller with the window so they never run into each other */
+    html.auto .header .bar { align-items: flex-end; } /* a smaller title keeps its baseline on SW's baseline */
+    /* header: title and SW stay 220 px; when the title no longer fits beside SW, fitTitle() drops the inner vowels (first and last letter stay: wednesday → wdnsdy) and only then makes it smaller */
+    /* thoughts numbers: right-aligned on the last column */
+    html.auto .th .nums { left: auto; right: 20px; width: max(var(--c), 130px); }
+  }
+  /* narrower desktop windows: one column is too narrow for a 48px number, so the index names start on column 3 */
+  @media (min-width: 1025px) and (max-width: 1819px) {
+    html.auto .ix li span:first-child { width: calc(2 * (var(--c) + 20px)); }
+  }
+
+  /* ===== TABLET HOME AUTO LAYOUT: on the home page (601–1024) sizes stay at Figma px and the 6 columns stretch, like desktop ===== */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    html.auto body.on-home, html.auto body.on-work { --u: 1px; --c: calc((100vw - var(--sbw, 0px) - 140px) / 6); }
+    html.auto body.on-home .footer a, html.auto body.on-work .footer a, html.auto body.on-work .footnote .data > span { width: var(--c); }
+    html.auto body.on-work .footnote .data > span { white-space: nowrap; } /* one line, cut with … when the column is too narrow */
+    html.auto body.on-home .header .bar, html.auto body.on-work .header .bar { align-items: flex-end; } /* a shortened or smaller day keeps its baseline on SW's baseline */
+    html.auto body.on-home #v-home .text3 .row-between { gap: calc(var(--c) + 40px); }
+    html.auto body.on-home #v-home .text3 .row-between .s { width: calc(3 * var(--c) + 40px) !important; }
+    html.auto body.on-home #v-home .text3 .two p:first-child { width: calc(3 * var(--c) + 40px) !important; }
+    html.auto body.on-home #v-home .text3 .two p:last-child { width: auto !important; flex: 1; }
+  }
+
+  /* ===== FOOTER ON THE TOP EDGE (desktop + tablet): the 20 px white band with the links sits on the top of the window; the header moves 20 px down under it ===== */
+  @media (min-width: 601px) {
+    .footer { top: 0; bottom: auto; height: 20px; padding-top: 0.8px; } /* 0.8px: the text sits 1.5 above and 1.5 below, like the strip labels */
+    .footer::before { top: 0; height: 100%; }
+    .grid-toggle { top: auto; bottom: 10px; transform: translateY(50%); } /* (18/12) "show grid" at the bottom of the screen, in the middle of a 20 px white band (as on mobile) */
+    body::before { content: ''; position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; height: 20px; background: #fff; pointer-events: none; }
+    .header { padding-top: calc(20 * var(--u) + 20px); }
+    .pat { top: 20px; } /* the sticky project strips stop right under the footer band, so their labels stay visible */
+  }
+
+  /* home strip labels on the grid (positions from snapGrid(): --fn-l, --fn-r, --fn-w0…3) */
+  @media (min-width: 601px) {
+    html.auto #patterns[style*="--fn-l"] .footnote { padding-left: var(--fn-l); padding-right: var(--fn-r); }
+    html.auto #patterns[style*="--fn-l"] .footnote .data { gap: 0; }
+    html.auto #patterns[style*="--fn-l"] .footnote .data > span:nth-child(1) { width: var(--fn-w0); }
+    html.auto #patterns[style*="--fn-l"] .footnote .data > span:nth-child(2) { width: var(--fn-w1); }
+    html.auto #patterns[style*="--fn-l"] .footnote .data > span:nth-child(3) { width: var(--fn-w2); }
+    html.auto #patterns[style*="--fn-l"] .footnote .data > span:nth-child(4) { width: var(--fn-w3); }
+    html.auto #patterns[style*="--fn-l"] .footnote .data > span { padding-right: 20px; } /* the cut-off "…" keeps a gutter before the next word */
+  }
+
+  /* ===== PARAGRAPHS ON THE GRID (desktop + tablet): every paragraph starts exactly on a drawn grid line (values from snapGrid()) ===== */
+  @media (min-width: 601px) {
+    /* indented first lines start on column 2 of their block */
+    .ind, #v-home .tind, #v-home .text3 .f166 > .col:first-child > p.m, #v-home .text3 .two .ind { text-indent: var(--gind, calc(158 * var(--u))); }
+    .pj-body .ind { text-indent: var(--gindp, var(--gind)); }
+    #v-home .text3 .two > p:last-child.ind { text-indent: calc(var(--gc7, 0px) - var(--gc6, 0px)); }
+  }
+  @media (min-width: 1025px) {
+    html.auto .pj-body { left: var(--gc6); }
+    /* the four tips start on columns 1, 4, 7, 10 */
+    html.auto .tips { gap: 0; }
+    html.auto .tips p { width: calc(var(--gc3) - var(--gc0)); padding-right: 20px; box-sizing: border-box; flex-shrink: 0; }
+    html.auto .tips p:nth-child(2) { width: calc(var(--gc6) - var(--gc3)); }
+    html.auto .tips p:nth-child(3) { width: calc(var(--gc9) - var(--gc6)); }
+    html.auto .right { padding: 0; } /* right-aligned lines end exactly on the last grid line */
+    html.auto .tips p:last-child { width: auto; padding-right: 0; flex: 1 1 0; }
+    html.auto #v-home .text2 .right .nowrap { white-space: normal; text-align: right; } /* a right-aligned line that no longer fits wraps instead of running off the left edge */
+    html.auto #v-home .text3 p.xl { white-space: normal; } /* "There is no better / feeling than this" stays 220 / 200 and wraps onto more lines when the window is too narrow */
+    /* the two paragraphs side by side start on columns 1 and 7 */
+    html.auto #v-home .text3 .two { gap: 0; }
+    html.auto #v-home .text3 .two > p:first-child { width: calc(var(--gc6) - var(--gc0)) !important; padding-right: 20px; box-sizing: border-box; }
+    html.auto #v-home .text3 .two > p:last-child { width: auto !important; flex: 1; }
+  }
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .pj-body { left: var(--gc3, calc(529 * var(--u))); } /* project text on column 4 */
+    html.auto body.on-home #v-home .text3 .two { gap: 0 !important; }
+    html.auto body.on-home #v-home .text3 .row-between { gap: 0; justify-content: flex-start; }
+    html.auto body.on-home #v-home .text3 .row-between > p:last-child { margin-left: calc(var(--gc4) - var(--gc0) - (3 * var(--c) + 40px)); } /* "Nothing more." starts on column 5 */
+    html.auto body.on-home #v-home .text3 .two p:first-child { width: calc(var(--gc3) - var(--gc0)) !important; padding-right: 20px; box-sizing: border-box; }
+  }
+
+  /* ===== WORK PAGE: the project strips, 64 px under the header ===== */
+  #v-work { height: auto; min-height: 100vh; padding-top: calc(var(--hb, 197px) + 64px); padding-bottom: calc(64 * var(--u)); }
+  #v-work .patterns { position: relative; top: auto; left: 0; width: 100%; }
+  @media (min-width: 601px) and (max-width: 1024px) { .grid-toggle.anim-toggle { display: none; } } /* tablet: the 5th footer link (work) takes column 5, so "animations on/off" goes */
+  @media (max-width: 600px) {
+    #v-work { padding-top: calc(var(--hb, 144px) + 32px); }
+    #v-work .footnote { width: 100%; padding: 0 calc(20 * var(--u)); max-width: none; }
+    #v-work .footnote .data > span { display: none; }
+    #v-work .footnote .data > span:nth-child(2) { display: inline; width: auto; } /* mobile: only "name" and "view" */
+    #v-work .strip { width: 100%; height: calc(138 * var(--u)); }
+    #v-work .pat { position: sticky; top: calc(60 * var(--u)); background: #fff; } /* under the footer row */
+  }
+  /* ===== PILLOWS, MOBILE: every pillow is a 1:1 square, all the same size, each one sticks at the same height and the next one comes over it ===== */
+  @media (max-width: 600px) {
+    #v-work .pat { position: relative; top: auto; height: calc(720 * var(--u)); /* 520 for the next one to come in + 200 where the whole pillow stays */ clip-path: inset(0); isolation: isolate; align-items: flex-start; } /* fixed position: each pillow's box is a window onto the same fixed spot, so the next one wipes over the previous while scrolling */
+    #v-work { --plT: calc(var(--hb, 144px) + max(0px, (100vh - var(--hb, 0px) - var(--fb, 0px) - 520 * var(--u)) / 2)); } /* 4:5 (17/12): label 20 + photo 500 */ /* label 20 + square 400, centred between "SW" and "show grid" (like the project photos) */
+    #v-work { padding-bottom: 0; }
+    #v-work .pat:last-child { height: max(calc(720 * var(--u)), calc(100vh - var(--plT))); } /* reaches the very bottom of the page: the last pillow stays whole at the end, whatever the screen */
+    body.on-work:not(.short) { padding-bottom: 0 !important; } /* the last window reaches the end of the page and still covers the whole spot at the very bottom: the last pillow is never cut */
+    #v-work .pat > .footnote { position: fixed; top: var(--plT); left: 0; }
+    #v-work .pat > .strip { position: fixed; top: calc(var(--plT) + 20 * var(--u)); left: calc(20 * var(--u)); right: auto; margin: 0 !important; width: calc(400 * var(--u)) !important; height: calc(500 * var(--u)) !important; } /* 4:5 like an Instagram post (400 × 500); exactly from the left to the right edge of the 4-column grid (20 → 420) */
+    #v-work .strip img { width: 100%; height: 100%; object-fit: cover; }
+    #v-work .strip { flex-shrink: 0; width: calc(400 * var(--u)); height: calc(400 * var(--u)); margin-left: calc(20 * var(--u)); margin-bottom: calc(20 * var(--u)); } /* like the project photos: 400 × 400 on column 1 */
+  }
+
+  /* ===== HOME, TABLET: the three text sections 160 px apart, no tall empty frames ===== */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    html.auto body.on-home #v-home .text2 { margin-top: calc(160px - 40px - 20px - 48px); }   /* intro ends 40 below its text; gutter 20; gap 48 */
+    html.auto body.on-home #v-home .anim { display: none; } /* the looping icon is removed on tablet too */
+    html.auto body.on-home #v-home .text3 { margin-top: calc(160px - 68px - 20px - 64px); padding-bottom: calc(160px - 20px - 64px); } /* text 2 ends 68 below its last line; gutter 20; gap 64 */
+    html.auto body.on-home #v-home.page { padding-bottom: 0; } /* no extra empty scroll after section 3 */
+  }
+
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="bar">
+    <span class="t xl nowrap" id="hTitle">setting</span>
+    <a class="t xl nowrap" id="hLogo" href="#" aria-label="SW — home">SW</a>
+    <a class="t xl nowrap close" id="hClose" href="#contact" aria-label="Close" hidden>×</a>
+  </div>
+  <nav class="pmenu" id="pMenu" aria-label="Other projects"></nav>
+</header>
+
+<main class="page view" id="v-home" data-title="setting">
+
+  <!-- background icon -->
+  <div class="abs bg-icon" aria-hidden="true"><img class="swap" src="assets/icon-1-fill.svg" alt=""></div>
+
+  <!-- text proto meros -->
+  <section class="abs intro">
+    <div class="f102">
+      <div class="f91 stick">
+        <div class="col g32 w100">
+          <p class="t m stick w100 pad30">It always starts by accident</p>
+          <p class="t s ind stick w100">Back in the 15th century, they tell us, a <a href="https://www.througheternity.com/en/blog/history/domus-aurea-neros-palace-in-rome.html" target="_blank" rel="noopener">young man went out walking</a> on the Esquiline Hill in Rome. He tripped and fell into a hole, and found himself in a kind of cave decorated with stunning art. When he found his way out of the cave, he told his friends and family, and before long, news of the cave spread throughout Renaissance Rome. It wasn’t really a cave. Instead, it was part of the vast buried palace of the Emperor Nero, the Domus Aurea he had built after this devastating fire that swept away the existing buildings and created space for his new project. The word <a href="https://en.wikipedia.org/wiki/Grotesque" target="_blank" rel="noopener">grotesque</a> comes from this discovery. The English word comes from the Italian grottesca, which was used to describe the extravagant decorative art being found in caves, or grotte. The caves in question were in fact the seemingly endless buried rooms of the Domus Aurea, Nero’s Golden House.</p>
+          <p class="t m ind stick w100">Before long, the biggest artists of the day were having laborers dig into the roof of the palace and lower them down on boards so they could study the weird Roman art by torchlight.</p>
+          <p class="t p ind stick w100">Michelangelo started drawing his own grotesques, incorporating the imaginative figures into the work he was performing in churches and palaces throughout Italy. The Renaissance had been in many ways inspired by the harmony and proportion of classical Greek and Roman art, so discovering this less mannered, more chaotic and creative side to classical art was a revelation to the world’s greatest artists.</p>
+          <p class="t s stick w100">It’s not hard to imagine the wonder of a young man wandering alone through a gloomy cave and discovering 1500 year old art unlike anything he would have ever seen in his life before. Or the wonder of the artists came after him, encountering a whole new vision of what art could be and what it do.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- text 2 -->
+  <section class="abs text2">
+    <div class="gutter"></div>
+    <div class="f154 col g48 stick">
+      <p class="t m stick w100">The brain is a complex system</p>
+      <div class="col g24 w100">
+        <p class="t p stick w100">And Flow is a complex phenomenon that seems to involve several different brain systems.</p>
+        <p class="t s ind stick" style="width:calc(912 * var(--u))"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7983950/" target="_blank" rel="noopener">This 2020 study</a> identifies the brain’s default mode network, the central executive network, and the salience network as interacting with one another to produce several of the characteristics of Flow, including high focus, low self-awareness, and an experience of subjective time speeding up.</p>
+        <p class="t p stick w100">The default mode network, the part of your brain that allows your mind to wander and be distracted, gets powered down, while the central executive network, which allows you to focus, activates more.</p>
+        <p class="t m ind stick w100">The salience network, which helps the brain filter between relevant and irrelevant information, also activates, allowing you to drown out distractions and lose yourself in the process.</p>
+        <p class="t p stick w100">You can perform all the MRI scans in the world, but it will never stop feeling like magic. Like love, like the spiritual experiences it resembles, Flow loses none of its mystery and power by the attempt to explain it.</p>
+      </div>
+      <div class="col g48 w100 stick">
+        <div class="right stick"><p class="t m nowrap">You can’t make it happen. But you can make it more likely.</p></div>
+        <div class="tips s stick">
+          <p class="t ind">· Crucially, you need to enjoy what you’re doing. You need to care enough to do it for its own sake, not for some extrinsic reward like money or status.</p>
+          <p class="t ind">· You need a clear goal. Write a complete article, finish coding an algorithm, bake a cake. You need a point to aim for.</p>
+          <p class="t ind">· Start with a ritual. Maybe you light a candle. Maybe you say a prayer. Maybe you do a series of stretches. Whatever it is, doing it repeatedly will train your brain to focus on the task ahead.</p>
+          <p class="t ind">· Cut out distractions. It sounds obvious, but put the phone away. Shut the door. Do whatever you have to do to carve out the time you need.</p>
+        </div>
+        <div class="gutter gutter-tips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- animation icon -->
+  <div class="abs anim" aria-hidden="true"><img class="swap" src="assets/icon-1-fill.svg" alt=""></div>
+
+  <!-- text 3 -->
+  <section class="abs text3">
+    <div class="gutter"></div>
+    <div class="f166">
+      <div class="col g64">
+        <p class="t xl stick nowrap">There is no better<br>feeling than this</p>
+        <p class="t m stick" style="width:calc(1555 * var(--u))">This is when the ego dissolves, a kind of meditation in which you’re conscious only of what you’re doing, not of who you are.</p>
+      </div>
+      <div class="row-between">
+        <p class="t s" style="width:calc(1085 * var(--u))">And it’s effortless. The words are already there, like Michelangelo’s angel in the marble. I just have to write them down. No wonder many artists have developed spiritual beliefs around this phenomenon; it really does feel like it’s coming from somewhere outside you, and you become a conduit for it.</p>
+        <p class="t m nowrap">Nothing more.</p>
+      </div>
+      <p class="t p" style="width:calc(1875 * var(--u))">It isn’t about you. Not really. It’s about what has chosen you to bring it to life, to carry it up into the daylight from the vast haunted caves we all psychologically share.</p>
+      <div class="col g64">
+        <p class="t m ind stick" style="width:calc(1875 * var(--u))">Bach used to write Jesus Juva ( Jesus, help in Latin) at the <a href="http://www.presbymusings.com/2020/10/jesus-juva.html" target="_blank" rel="noopener">start of his manuscripts,</a> knowing he couldn’t do it alone. Whether it’s Jesus or Homer’s <a href="https://web.ics.purdue.edu/~felluga/translation.html" target="_blank" rel="noopener">singing muse</a> or Milton taking <a href="https://www.academia.edu/45204285/_Dictates_to_me_slumbring_Dictation_and_Inspiration_in_Paradise_Lost" target="_blank" rel="noopener">direct dictation</a> from God and, as blind as Homer was, dictating it in turn to his daughters, we all feel it as something outside us.</p>
+        <p class="t p stick" style="width:calc(1876 * var(--u))">We all have that uncanny feeling of being handed something already finished from some invisible source, whether a demon or a god.</p>
+      </div>
+      <div class="t m stick iris" style="width:calc(1875 * var(--u))">
+        <p class="ind">Iris Murdoch said that <a href="https://libquotes.com/iris-murdoch/quote/lbd1y6o" target="_blank" rel="noopener">every book is the wreck of a perfect idea</a>. Every finished piece is in some sense a disappointment. You don’t know, once you pick up the pen, where it’s going to take you, and stories have their own ideas and their own destinies, much as I assume sculptures and paintings and songs do, too.</p>
+        <p class="ind">It happens by accident. It happens by itself. A hole opens up at your feet, and you plunge into it and find yourself surrounded by the beautiful and the grotesque.</p>
+        <p class="ind">&#8203;</p>
+      </div>
+      <div class="col g64">
+        <div class="two m stick">
+          <p class="t ind stick" style="width:calc(930 * var(--u))">Hours pass. You return from wherever you were, finding the finished article sitting on the desk or blinking on the laptop screen in front of you, with very little idea of how it came to be there in the first place.</p>
+          <p class="t ind stick" style="width:calc(934 * var(--u))">It’s the same magic we were seeking in dripping caves <a href="https://medium.com/the-generator/into-darkness-ai-and-the-death-of-the-artist-56f9a5832275" target="_blank" rel="noopener">15,000 years ago</a>. A mysterious connection to a mind not our own, one older and vaster than any of us. Interpreted through the centuries according to the dominant theology and philosophy of the time, without its basic nature ever changing.</p>
+        </div>
+        <p class="t p stick" style="width:calc(900 * var(--u))">Somewhere in all of us there’s a buried palace filled with the beautiful ad the grotesque.</p>
+        <p class="t s stick nowrap">It’s our job to find it.</p>
+      </div>
+      <p class="t s src">Source: <a href="https://medium.com/the-generator/into-darkness-ai-and-the-death-of-the-artist-56f9a5832275" target="_blank" rel="noopener">medium.com/the-generator/into-darkness-ai-and-the-death-of-the-artist</a></p>
+    </div>
+    <div class="gutter"></div>
+  </section>
+  <nav class="home-continue" aria-label="continue"><a class="t xl nowrap" href="#pillows">pillows</a><a class="t xl nowrap" href="#index">index</a></nav>
+  <!-- mobile home (Home - 440x956): its own composition -->
+  <section class="m-home" id="mHome" aria-label="setting"></section>
+</main>
+
+<!-- ===== work: the project strips (moved here from the home page) ===== -->
+<section class="view pg" id="v-work" data-title="pillows">
+  <section class="patterns" id="patterns" aria-label="Work"></section>
+</section>
+
+<!-- manifesto and thoughts were removed (17/12): #manifesto / #thoughts now open the home page -->
+
+<!-- ===== index ===== -->
+<section class="view pg" id="v-index" data-title="index" style="--h:1080">
+  <ul class="ix" id="ix"></ul>
+</section>
+
+<!-- ===== contact ===== -->
+<section class="view pg" id="v-contact" data-title="contact" style="--h:1080">
+  <form class="ct-form" id="ctForm" novalidate>
+    <label class="t s" for="ctMsg">send me an email</label>
+    <textarea class="ct-msg" id="ctMsg" name="message" placeholder="write your message"></textarea>
+    <button type="submit" class="sb-go ct-send">send</button>
+  </form>
+</section>
+
+
+<!-- ===== projects 0.001 – 0.008 (built by the script from one template, "project N - 1920x" frames) ===== -->
+<div id="projects" style="display:contents"></div>
+
+<!-- ===== submit your project ===== -->
+<section class="view pg" id="v-submit" data-title="contact" data-close="1" style="--h:1080">
+  <div class="sb" id="sb">
+    <form class="sb-step sb-mail" id="sbMail" novalidate>
+      <label class="sr" for="sbEmail">Your e-mail</label>
+      <input id="sbEmail" type="email" autocomplete="email" placeholder="Your e - mail" required>
+      <button type="submit" class="sb-go" id="sbGo" hidden>Of we go!</button>
+    </form>
+    <label class="sb-step sb-drop" id="sbDrop" hidden>
+      <input type="file" id="sbFile" class="sr">
+      <span id="sbDropTxt">Drag and drop your project</span>
+    </label>
+  </div>
+</section>
+
+<nav class="footer" aria-label="Main">
+  <a class="t s nowrap" href="#home" data-nav="home" id="fDay">monday</a>
+  <a class="t s nowrap" href="#pillows" data-nav="work">pillows</a>
+  <a class="t s nowrap" href="#index" data-nav="index">index</a>
+  <a class="t s nowrap" href="#contact" data-nav="contact">contact</a>
+  <a class="t s nowrap to-top" href="#top-of-page" id="toTop">TO TOP</a>
+</nav>
+<div class="home-intro" id="homeIntro"><a class="t xl nowrap" href="#pillows">pillows</a><a class="t xl nowrap" href="#index">index</a></div>
+<span class="t s nowrap intro-hint" aria-hidden="true">scroll to explore</span>
+
+<div class="grid" id="grid" aria-hidden="true"></div>
+<button class="grid-toggle anim-toggle t s nowrap" id="animToggle" aria-pressed="true">animations on</button>
+<button class="grid-toggle t s nowrap" id="gridToggle" aria-pressed="false">show grid</button>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Copy of the content/*.json files, used only when index.html is opened straight from the disk (file://),
+     where browsers do not let a page read other files. The live site always reads content/*.json. -->
+<script type="application/json" id="content-fallback">{"general": {"header": {"logo": "SW", "close": "×"}, "titles": {"home": "setting", "work": "pillows", "manifesto": "manifesto", "thoughts": "thoughts", "index": "index", "contact": "contact"}, "footer": {"work": "pillows", "manifesto": "manifesto", "thoughts": "thoughts", "index": "index", "contact": "contact", "to_top": "TO TOP"}, "contact_button": "submit your project", "submit": {"email_placeholder": "Your e - mail", "go_button": "Of we go!", "drop_text": "Drag and drop your project"}}, "home": {"desktop": [{"text": "<p>It always starts by accident<\/p>"}, {"text": "<p>Back in the 15th century, they tell us, a <a href=\"https://www.througheternity.com/en/blog/history/domus-aurea-neros-palace-in-rome.html\" target=\"_blank\" rel=\"noopener\">young man went out walking<\/a> on the Esquiline Hill in Rome. He tripped and fell into a hole, and found himself in a kind of cave decorated with stunning art. When he found his way out of the cave, he told his friends and family, and before long, news of the cave spread throughout Renaissance Rome. It wasn’t really a cave. Instead, it was part of the vast buried palace of the Emperor Nero, the Domus Aurea he had built after this devastating fire that swept away the existing buildings and created space for his new project. The word <a href=\"https://en.wikipedia.org/wiki/Grotesque\" target=\"_blank\" rel=\"noopener\">grotesque<\/a> comes from this discovery. The English word comes from the Italian grottesca, which was used to describe the extravagant decorative art being found in caves, or grotte. The caves in question were in fact the seemingly endless buried rooms of the Domus Aurea, Nero’s Golden House.<\/p>"}, {"text": "<p>Before long, the biggest artists of the day were having laborers dig into the roof of the palace and lower them down on boards so they could study the weird Roman art by torchlight.<\/p>"}, {"text": "<p>Michelangelo started drawing his own grotesques, incorporating the imaginative figures into the work he was performing in churches and palaces throughout Italy. The Renaissance had been in many ways inspired by the harmony and proportion of classical Greek and Roman art, so discovering this less mannered, more chaotic and creative side to classical art was a revelation to the world’s greatest artists.<\/p>"}, {"text": "<p>It’s not hard to imagine the wonder of a young man wandering alone through a gloomy cave and discovering 1500 year old art unlike anything he would have ever seen in his life before. Or the wonder of the artists came after him, encountering a whole new vision of what art could be and what it do.<\/p>"}, {"text": "<p>The brain is a complex system<\/p>"}, {"text": "<p>And Flow is a complex phenomenon that seems to involve several different brain systems.<\/p>"}, {"text": "<p><a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7983950/\" target=\"_blank\" rel=\"noopener\">This 2020 study<\/a> identifies the brain’s default mode network, the central executive network, and the salience network as interacting with one another to produce several of the characteristics of Flow, including high focus, low self-awareness, and an experience of subjective time speeding up.<\/p>"}, {"text": "<p>The default mode network, the part of your brain that allows your mind to wander and be distracted, gets powered down, while the central executive network, which allows you to focus, activates more.<\/p>"}, {"text": "<p>The salience network, which helps the brain filter between relevant and irrelevant information, also activates, allowing you to drown out distractions and lose yourself in the process.<\/p>"}, {"text": "<p>You can perform all the MRI scans in the world, but it will never stop feeling like magic. Like love, like the spiritual experiences it resembles, Flow loses none of its mystery and power by the attempt to explain it.<\/p>"}, {"text": "<p>You can’t make it happen. But you can make it more likely.<\/p>"}, {"text": "<p>· Crucially, you need to enjoy what you’re doing. You need to care enough to do it for its own sake, not for some extrinsic reward like money or status.<\/p>"}, {"text": "<p>· You need a clear goal. Write a complete article, finish coding an algorithm, bake a cake. You need a point to aim for.<\/p>"}, {"text": "<p>· Start with a ritual. Maybe you light a candle. Maybe you say a prayer. Maybe you do a series of stretches. Whatever it is, doing it repeatedly will train your brain to focus on the task ahead.<\/p>"}, {"text": "<p>· Cut out distractions. It sounds obvious, but put the phone away. Shut the door. Do whatever you have to do to carve out the time you need.<\/p>"}, {"text": "<p>There is no better<br>feeling than this<\/p>"}, {"text": "<p>This is when the ego dissolves, a kind of meditation in which you’re conscious only of what you’re doing, not of who you are.<\/p>"}, {"text": "<p>And it’s effortless. The words are already there, like Michelangelo’s angel in the marble. I just have to write them down. No wonder many artists have developed spiritual beliefs around this phenomenon; it really does feel like it’s coming from somewhere outside you, and you become a conduit for it.<\/p>"}, {"text": "<p>Nothing more.<\/p>"}, {"text": "<p>It isn’t about you. Not really. It’s about what has chosen you to bring it to life, to carry it up into the daylight from the vast haunted caves we all psychologically share.<\/p>"}, {"text": "<p>Bach used to write Jesus Juva ( Jesus, help in Latin) at the <a href=\"http://www.presbymusings.com/2020/10/jesus-juva.html\" target=\"_blank\" rel=\"noopener\">start of his manuscripts,<\/a> knowing he couldn’t do it alone. Whether it’s Jesus or Homer’s <a href=\"https://web.ics.purdue.edu/~felluga/translation.html\" target=\"_blank\" rel=\"noopener\">singing muse<\/a> or Milton taking <a href=\"https://www.academia.edu/45204285/_Dictates_to_me_slumbring_Dictation_and_Inspiration_in_Paradise_Lost\" target=\"_blank\" rel=\"noopener\">direct dictation<\/a> from God and, as blind as Homer was, dictating it in turn to his daughters, we all feel it as something outside us.<\/p>"}, {"text": "<p>We all have that uncanny feeling of being handed something already finished from some invisible source, whether a demon or a god.<\/p>"}, {"text": "<p>Iris Murdoch said that <a href=\"https://libquotes.com/iris-murdoch/quote/lbd1y6o\" target=\"_blank\" rel=\"noopener\">every book is the wreck of a perfect idea<\/a>. Every finished piece is in some sense a disappointment. You don’t know, once you pick up the pen, where it’s going to take you, and stories have their own ideas and their own destinies, much as I assume sculptures and paintings and songs do, too.<\/p>"}, {"text": "<p>It happens by accident. It happens by itself. A hole opens up at your feet, and you plunge into it and find yourself surrounded by the beautiful and the grotesque.<\/p>"}, {"text": "<p>Hours pass. You return from wherever you were, finding the finished article sitting on the desk or blinking on the laptop screen in front of you, with very little idea of how it came to be there in the first place.<\/p>"}, {"text": "<p>It’s the same magic we were seeking in dripping caves <a href=\"https://medium.com/the-generator/into-darkness-ai-and-the-death-of-the-artist-56f9a5832275\" target=\"_blank\" rel=\"noopener\">15,000 years ago<\/a>. A mysterious connection to a mind not our own, one older and vaster than any of us. Interpreted through the centuries according to the dominant theology and philosophy of the time, without its basic nature ever changing.<\/p>"}, {"text": "<p>Somewhere in all of us there’s a buried palace filled with the beautiful ad the grotesque.<\/p>"}, {"text": "<p>It’s our job to find it.<\/p>"}], "mobile": [{"text": "<p>It always starts by accident<\/p>"}, {"text": "<p>Back in the 15th century, they tell us, a <a href=\"https://www.througheternity.com/en/blog/history/domus-aurea-neros-palace-in-rome.html\" target=\"_blank\" rel=\"noopener\">young man went out walking<\/a> on the Esquiline Hill in Rome. He tripped and fell into a hole, and found himself in a kind of cave decorated with stunning art.<\/p>"}, {"text": "<p>When he found his way out of the cave, he told his friends and family, and before long, news of the cave spread throughout Renaissance Rome.<\/p>"}, {"text": "<p>It wasn’t really a cave. Instead, it was part of the vast buried palace of the Emperor Nero, the Domus Aurea he had built after this devastating fire that swept away the existing buildings and created space for his new project.<\/p>"}, {"text": "<p>The word <a href=\"https://en.wikipedia.org/wiki/Grotesque\" target=\"_blank\" rel=\"noopener\">grotesque<\/a> comes from this discovery. The English word comes from the Italian grottesca, which was used to describe the extravagant decorative art being found in caves, or grotte. The caves in question were in fact the seemingly endless buried rooms of the Domus Aurea, Nero’s Golden House.<\/p>"}, {"text": "<p>Before long, the biggest artists of the day were having laborers dig into the roof of the palace and lower them down on boards so they could study the weird Roman art by torchlight.<\/p>"}, {"text": "<p>Michelangelo started drawing his own grotesques, incorporating the imaginative figures into the work he was performing in churches and palaces throughout Italy. The Renaissance had been in many ways inspired by the harmony and proportion of classical Greek and Roman art, so discovering this less mannered, more chaotic and creative side to classical art was a revelation to the world’s greatest artists.<\/p>"}, {"text": "<p>It’s not hard to imagine the wonder of a young man wandering alone through a gloomy cave and discovering 1500 year old art unlike anything he would have ever seen in his life before. Or the wonder of the artists came after him, encountering a whole new vision of what art could be and what it do.<\/p>"}, {"text": "<p>The brain is a complex system<\/p>"}, {"text": "<p>And Flow is a complex phenomenon that seems to involve several different brain systems.<\/p>"}, {"text": "<p><a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7983950/\" target=\"_blank\" rel=\"noopener\">This 2020 study<\/a> identifies the brain’s default mode network, the central executive network, and the salience network as interacting with one another to produce several of the characteristics of Flow, including high focus, low self-awareness, and an experience of subjective time speeding up.<\/p>"}, {"text": "<p>The default mode network, the part of your brain that allows your mind to wander and be distracted, gets powered down, while the central executive network, which allows you to focus, activates more.<\/p>"}, {"text": "<p>The salience network, which helps the brain filter between relevant and irrelevant information, also activates, allowing you to drown out distractions and lose yourself in the process.<\/p>"}, {"text": "<p>You can perform all the MRI scans in the world, but it will never stop feeling like magic. Like love, like the spiritual experiences it resembles, Flow loses none of its mystery and power by the attempt to explain it.<\/p>"}, {"text": "<p>You can’t make it happen. But you can make it more likely.<\/p>"}, {"text": "<p>· Crucially, you need to enjoy what you’re doing. You need to care enough to do it for its own sake, not for some extrinsic reward like money or status.<\/p>"}, {"text": "<p>· You need a clear goal. Write a complete article, finish coding an algorithm, bake a cake. You need a point to aim for.<\/p>"}, {"text": "<p>· Start with a ritual. Maybe you light a candle. Maybe you say a prayer. Maybe you do a series of stretches. Whatever it is, doing it repeatedly will train your brain to focus on the task ahead.<\/p>"}, {"text": "<p>· Cut out distractions. It sounds obvious, but put the phone away. Shut the door. Do whatever you have to do to carve out the time you need.<\/p>"}, {"text": "<p>There is no better feeling than this.<\/p>"}, {"text": "<p>This is when the ego dissolves, a kind of meditation in which you’re conscious only of what you’re doing, not of who you are.<\/p>"}, {"text": "<p>And it’s effortless. The words are already there, like Michelangelo’s angel in the marble. I just have to write them down. No wonder many artists have developed spiritual beliefs around this phenomenon; it really does feel like it’s coming from somewhere outside you, and you become a conduit for it. Nothing more.<\/p>"}, {"text": "<p>That’s not to say it’s easy.<\/p>"}, {"text": "<p>Bach used to write Jesus Juva ( Jesus, help in Latin) at the <a href=\"http://www.presbymusings.com/2020/10/jesus-juva.html\" target=\"_blank\" rel=\"noopener\">start of his manuscripts,<\/a> knowing he couldn’t do it alone. Whether it’s Jesus or Homer’s <a href=\"https://web.ics.purdue.edu/~felluga/translation.html\" target=\"_blank\" rel=\"noopener\">singing muse<\/a> or Milton taking <a href=\"https://www.academia.edu/45204285/_Dictates_to_me_slumbring_Dictation_and_Inspiration_in_Paradise_Lost\" target=\"_blank\" rel=\"noopener\">direct dictation<\/a> from God and, as blind as Homer was, dictating it in turn to his daughters, we all feel it as something outside us.<\/p>"}, {"text": "<p>We all have that uncanny feeling of being handed something already finished from some invisible source, whether a demon or a god.<\/p>"}, {"text": "<p>Iris Murdoch said that <a href=\"https://libquotes.com/iris-murdoch/quote/lbd1y6o\" target=\"_blank\" rel=\"noopener\">every book is the wreck of a perfect idea<\/a>. Every finished piece is in some sense a disappointment. You don’t know, once you pick up the pen, where it’s going to take you, and stories have their own ideas and their own destinies, much as I assume sculptures and paintings and songs do, too.<\/p>"}, {"text": "<p>It happens by accident. It happens by itself. A hole opens up at your feet, and you plunge into it and find yourself surrounded by the beautiful and the grotesque.<\/p>"}, {"text": "<p>It isn’t about you. Not really. It’s about what has chosen you to bring it to life, to carry it up into the daylight from the vast haunted caves we all psychologically share.<\/p>"}, {"text": "<p>Hours pass. You return from wherever you were, finding the finished article sitting on the desk or blinking on the laptop screen in front of you, with very little idea of how it came to be there in the first place.<\/p>"}, {"text": "<p>It’s the same magic we were seeking in dripping caves <a href=\"https://medium.com/the-generator/into-darkness-ai-and-the-death-of-the-artist-56f9a5832275\" target=\"_blank\" rel=\"noopener\">15,000 years ago<\/a>. A mysterious connection to a mind not our own, one older and vaster than any of us. Interpreted through the centuries according to the dominant theology and philosophy of the time, without its basic nature ever changing.<\/p>"}, {"text": "<p>It’s mysterious. It’s magic. But it’s real.<\/p>"}, {"text": "<p>Somewhere in all of us there’s a buried palace filled with the beautiful ad the grotesque. It’s our job to find it.<\/p>"}]}, "manifesto": {"lines": ["Text is a form of art.", "No words needed.", "Shapes only required.", "Grid is always applied.", "Be careful, numbers are also important.", "Grotesque has a deeper meaning."]}, "thoughts": {"categories": [{"name": "circular", "projects": ["0.004", "0.006"]}, {"name": "rectangular", "projects": ["0.001", "0.002", "0.005", "0.008"]}, {"name": "hybrid", "projects": ["0.003", "0.007"]}]}, "projects": {"projects": [{"number": "0.001", "title": "Studying the ICON 0.001", "text": "<p>All art is a window. Maybe one day, we will be able to push back curtains of soggy brain tissue and peer directly into one another’s souls. Maybe then we’ll understand each other. Until then, art will have to do. The flawed but beautiful vista that opens up in front of us, the trompe l’oeil ceiling of saint Ignazio and the mural painted on a building next to Stanley Park meant to pacify the neighbors who complained about the view being blocked. Artifice and trickery, the lies that lead to the truth.<\/p><p>I’m going to try and trick you now. You must not let yourself be fooled..<\/p>", "photos": [{"image": "assets/p1-01.webp", "crop": "50% 50%"}, {"image": "assets/p1-02.webp", "crop": "50% 50%"}, {"image": "assets/p1-03.webp", "crop": "50% 50%"}, {"image": "assets/p1-04.webp", "crop": "50% 50%"}, {"image": "assets/p1-05.webp", "crop": "50% 50%"}, {"image": "assets/p1-06.webp", "crop": "50% 50%"}, {"image": "assets/p1-07.webp", "crop": "50% 50%"}, {"image": "assets/p1-08.webp", "crop": "50% 50%"}, {"image": "assets/p1-09.webp", "crop": "50% 50%"}, {"image": "assets/p1-10.webp", "crop": "50% 50%"}, {"image": "assets/p1-11.webp", "crop": "50% 50%"}, {"image": "assets/p1-12.webp", "crop": "50% 50%"}, {"image": "assets/p1-13.webp", "crop": "50% 50%"}], "icon_fill": "assets/icon-1-fill.svg", "icon_outline": "assets/icon-1-outline.svg", "pattern": "assets/pattern-1-v.png", "color": "#0a0a0a", "cover": "assets/p1-01.webp", "cover_crop": "50% 30%"}, {"number": "0.002", "title": "Studying the ICON 0.002", "text": "<p>All art is a window. Maybe one day, we will be able to push back curtains of soggy brain tissue and peer directly into one another’s souls. Maybe then we’ll understand each other. Until then, art will have to do. The flawed but beautiful vista that opens up in front of us, the trompe l’oeil ceiling of saint Ignazio and the mural painted on a building next to Stanley Park meant to pacify the neighbors who complained about the view being blocked. Artifice and trickery, the lies that lead to the truth.<\/p><p>I’m going to try and trick you now. You must not let yourself be fooled..<\/p>", "photos": [{"image": "assets/eikona.webp", "crop": "50% 50%"}], "icon_fill": "assets/icon-2-fill.svg", "icon_outline": "assets/icon-2-outline.svg", "pattern": "assets/pattern-2-v.png", "color": "#0a0a0a", "cover": "assets/p1-05.webp", "cover_crop": "50% 45%"}, {"number": "0.003", "title": "Studying the ICON 0.003", "text": "<p>All art is a window. Maybe one day, we will be able to push back curtains of soggy brain tissue and peer directly into one another’s souls. Maybe then we’ll understand each other. Until then, art will have to do. The flawed but beautiful vista that opens up in front of us, the trompe l’oeil ceiling of saint Ignazio and the mural painted on a building next to Stanley Park meant to pacify the neighbors who complained about the view being blocked. Artifice and trickery, the lies that lead to the truth.<\/p><p>I’m going to try and trick you now. You must not let yourself be fooled..<\/p>", "photos": [{"image": "assets/eikona.webp", "crop": "50% 50%"}], "icon_fill": "assets/icon-3-fill.svg", "icon_outline": "assets/icon-3-outline.svg", "pattern": "assets/pattern-3-v.png", "color": "#0a0a0a", "cover": "assets/p1-08.webp", "cover_crop": "50% 35%"}, {"number": "0.004", "title": "Studying the ICON 0.004", "text": "<p>All art is a window. Maybe one day, we will be able to push back curtains of soggy brain tissue and peer directly into one another’s souls. Maybe then we’ll understand each other. Until then, art will have to do. The flawed but beautiful vista that opens up in front of us, the trompe l’oeil ceiling of saint Ignazio and the mural painted on a building next to Stanley Park meant to pacify the neighbors who complained about the view being blocked. Artifice and trickery, the lies that lead to the truth.<\/p><p>I’m going to try and trick you now. You must not let yourself be fooled..<\/p>", "photos": [{"image": "assets/eikona.webp", "crop": "50% 50%"}], "icon_fill": "assets/icon-4-fill.svg", "icon_outline": "assets/icon-4-outline.svg", "pattern": "assets/pattern-4-v.png", "color": "#0a0a0a", "cover": "assets/p1-10.webp", "cover_crop": "50% 28%"}, {"number": "0.005", "title": "Studying the ICON 0.005", "text": "<p>All art is a window. Maybe one day, we will be able to push back curtains of soggy brain tissue and peer directly into one another’s souls. Maybe then we’ll understand each other. Until then, art will have to do. The flawed but beautiful vista that opens up in front of us, the trompe l’oeil ceiling of saint Ignazio and the mural painted on a building next to Stanley Park meant to pacify the neighbors who complained about the view being blocked. Artifice and trickery, the lies that lead to the truth.<\/p><p>I’m going to try and trick you now. You must not let yourself be fooled..<\/p>", "photos": [{"image": "assets/eikona.webp", "crop": "50% 50%"}], "icon_fill": "assets/icon-5-fill.svg", "icon_outline": "assets/icon-5-outline.svg", "pattern": "assets/pattern-5-v.png", "color": "#0a0a0a", "cover": "assets/p1-12.webp", "cover_crop": "50% 64%"}, {"number": "0.006", "title": "Studying the ICON 0.006", "text": "<p>All art is a window. Maybe one day, we will be able to push back curtains of soggy brain tissue and peer directly into one another’s souls. Maybe then we’ll understand each other. Until then, art will have to do. The flawed but beautiful vista that opens up in front of us, the trompe l’oeil ceiling of saint Ignazio and the mural painted on a building next to Stanley Park meant to pacify the neighbors who complained about the view being blocked. Artifice and trickery, the lies that lead to the truth.<\/p><p>I’m going to try and trick you now. You must not let yourself be fooled..<\/p>", "photos": [{"image": "assets/eikona.webp", "crop": "50% 50%"}], "icon_fill": "assets/icon-6-fill.svg", "icon_outline": "assets/icon-6-outline.svg", "pattern": "assets/pattern-6-v.png", "color": "#0a0a0a", "cover": "assets/p1-09.webp", "cover_crop": "50% 22%"}, {"number": "0.007", "title": "Studying the ICON 0.007", "text": "<p>All art is a window. Maybe one day, we will be able to push back curtains of soggy brain tissue and peer directly into one another’s souls. Maybe then we’ll understand each other. Until then, art will have to do. The flawed but beautiful vista that opens up in front of us, the trompe l’oeil ceiling of saint Ignazio and the mural painted on a building next to Stanley Park meant to pacify the neighbors who complained about the view being blocked. Artifice and trickery, the lies that lead to the truth.<\/p><p>I’m going to try and trick you now. You must not let yourself be fooled..<\/p>", "photos": [{"image": "assets/eikona.webp", "crop": "50% 50%"}], "icon_fill": "assets/icon-7-fill.svg", "icon_outline": "assets/icon-7-outline.svg", "pattern": "assets/pattern-7-v.png", "color": "#0a0a0a", "cover": "assets/p1-02.webp", "cover_crop": "50% 55%"}, {"number": "0.008", "title": "Studying the ICON 0.008", "text": "<p>All art is a window. Maybe one day, we will be able to push back curtains of soggy brain tissue and peer directly into one another’s souls. Maybe then we’ll understand each other. Until then, art will have to do. The flawed but beautiful vista that opens up in front of us, the trompe l’oeil ceiling of saint Ignazio and the mural painted on a building next to Stanley Park meant to pacify the neighbors who complained about the view being blocked. Artifice and trickery, the lies that lead to the truth.<\/p><p>I’m going to try and trick you now. You must not let yourself be fooled..<\/p>", "photos": [{"image": "assets/eikona.webp", "crop": "50% 50%"}], "icon_fill": "assets/icon-8-fill.svg", "icon_outline": "assets/icon-8-outline.svg", "pattern": "assets/pattern-8-v.png", "color": "#0a0a0a", "cover": "assets/dsc00256.webp", "cover_crop": "50% 50%"}]}}</script>
+<script>
+  // ---------- CONTENT: everything editable lives in content/*.json (edited with Pages CMS) ----------
+  const FALLBACK = JSON.parse(document.getElementById('content-fallback').textContent);
+  const loadJSON = name => {
+    if (/^https?:/.test(location.protocol)) {
+      try {
+        const x = new XMLHttpRequest();
+        x.open('GET', `content/${name}.json?v=${Date.now()}`, false); // small files: read before the page is built
+        x.send();
+        if (x.status === 200) return JSON.parse(x.responseText);
+      } catch (e) { /* fall back below */ }
+    }
+    return FALLBACK[name];
+  };
+  const C = {};
+  ['general', 'home', 'manifesto', 'thoughts', 'projects'].forEach(k => { C[k] = loadJSON(k) || FALLBACK[k]; });
+  const asset = path => (path || '').replace(/^\/+/, '');                       // "/assets/x.png" or "assets/x.png" → "assets/x.png"
+  const inline = html => { const h = (html || '').trim(); const m = h.match(/^<p>([\s\S]*)<\/p>$/); return m && !/<\/p>\s*<p>/.test(m[1]) ? m[1] : h; };
+  const PROJ = (C.projects.projects || []).filter(Boolean);
+  const NP = PROJ.length;
+  const projAuto = n => '0.' + String(n).padStart(3, '0');
+  const projNo = n => ((PROJ[n - 1] || {}).number || '').trim() || projAuto(n); // the project's number in the header, menu and index
+  const projOf = n => PROJ[n - 1] || {};
+
+  // general texts
+  {
+    const G = C.general || {}, T = G.titles || {}, F = G.footer || {};
+    const setTitle = (id, t) => { const v = document.getElementById(id); if (v && t) v.dataset.title = t; };
+    setTitle('v-home', T.home); setTitle('v-work', T.work || 'pillows'); setTitle('v-manifesto', T.manifesto); setTitle('v-thoughts', T.thoughts); setTitle('v-index', T.index); setTitle('v-contact', T.contact); setTitle('v-submit', T.contact);
+    document.querySelectorAll('.footer a[data-nav]:not(#fDay)').forEach(a => { if (F[a.dataset.nav]) a.textContent = F[a.dataset.nav]; });
+    if (F.to_top) document.getElementById('toTop').textContent = F.to_top;
+    if (G.contact_button && document.querySelector('.ct-btn')) document.querySelector('.ct-btn').textContent = G.contact_button;
+    const S = G.submit || {};
+    if (S.email_placeholder) document.getElementById('sbEmail').placeholder = S.email_placeholder;
+    if (S.go_button) document.getElementById('sbGo').textContent = S.go_button;
+    if (S.drop_text) document.getElementById('sbDropTxt').textContent = S.drop_text;
+    const H = G.header || {};
+    if (H.logo) { const l = document.getElementById('hLogo'); l.textContent = H.logo; l.setAttribute('aria-label', H.logo + ' — home'); }
+    if (H.close) document.getElementById('hClose').textContent = H.close;
+  }
+  // home texts (desktop + tablet): the page's paragraphs in order
+  {
+    const D = (C.home && C.home.desktop) || [];
+    [...document.querySelectorAll('#v-home > section:not(#mHome) p')]
+      .filter(p => p.textContent.replace(/\u200b/g, '').trim())
+      .forEach((p, i) => { if (D[i] && D[i].text != null) p.innerHTML = inline(D[i].text); });
+  }
+  // desktop auto layout: the big background icon is as tall as the first text block (--intro-h)
+  { const intro = document.querySelector('#v-home .intro'), home = document.getElementById('v-home');
+    if (intro && window.ResizeObserver) new ResizeObserver(() => home.style.setProperty('--intro-h', intro.offsetHeight + 'px')).observe(intro); }
+  // Pattern list: fill strips only (the outline strips were removed)
+  const patterns = [
+    ["0.001","fill","fill-1"], ["0.002","fill","fill-2"], ["0.003","fill","fill-3"], ["0.004","fill","fill-4"],
+    ["0.005","fill","fill-5"], ["0.006","fill","fill-6"], ["0.007","fill","fill-7"], ["0.008","fill","fill-8"]
+  ];
+  // a project's cover image (CMS: "cover"), when set, replaces its pattern in the home strip; "cover_crop" = which part shows ("x% y%")
+  const coverOf = i => asset(PROJ[i] && PROJ[i].cover);
+  const pcOf = i => { const c = ((PROJ[i] && PROJ[i].color) || '').trim(); return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c) ? c : ''; }; // project colour, for the hover
+  const cropOf = i => /^\s*-?[\d.]+%\s+-?[\d.]+%\s*$/.test((PROJ[i] && PROJ[i].cover_crop) || '') ? PROJ[i].cover_crop.trim() : '50% 50%';
+  const wrap = document.getElementById('patterns');
+  patterns.forEach(([n, kind, file], i) => {
+    const project = i + 1;
+    const href = `#project-${project}`;
+    wrap.insertAdjacentHTML('beforeend', `
+      <div class="pat"${pcOf(i) ? ` style="--pc:${pcOf(i)}"` : ''}>
+      <div class="footnote">
+        <div class="data t s nowrap">
+          <span><span class="fl">Information</span><span class="fs">Info</span>: <span class="v">Rich in love</span></span><span>name: <span class="v">Icon ${n}</span></span><span>type: <span class="v">pattern</span></span><span>content: <span class="v">${kind}</span></span>
+        </div>
+        <a class="t s" href="${href}" data-soon>view</a>
+      </div>
+      <a class="strip" href="${href}" data-soon aria-label="Icon ${n} ${kind} pattern"><img src="${coverOf(i) || `assets/${file}.png`}" alt=""${coverOf(i) ? ` class="cover" style="object-position:${cropOf(i)}"` : ''}></a>
+      </div>`);
+  });
+
+  // width of a visible scrollbar (Windows shows one; Mac usually overlays it): the strip labels keep their right margin
+  const setSbw = () => document.documentElement.style.setProperty('--sbw', Math.max(0, innerWidth - document.documentElement.clientWidth) + 'px');
+  setSbw(); addEventListener('resize', setSbw); addEventListener('load', setSbw);
+
+  // Grid overlay — one layout per breakpoint (from the Figma frames)
+  //   desktop 1918: 12 columns · tablet 1024: 6 columns · mobile 440: 4 columns — 20px margins and gutters
+  const grid = document.getElementById('grid');
+  const AUTO = () => document.documentElement.classList.contains('auto');
+  // auto layout is on: on desktop everywhere, on tablet only on the home page
+  const autoNow = () => AUTO() && (innerWidth > 1024 || innerWidth > 600 /* tablet: auto layout on every page (17/12) */);
+  const gridSpec = () => innerWidth <= 600 ? { W: 440, cols: 4 } : innerWidth <= 1024 ? { W: autoNow() ? document.documentElement.clientWidth : 1024, cols: 6 } : { W: autoNow() ? document.documentElement.clientWidth : 1918, cols: 12 };
+  const snapGrid = () => {
+    const { W, cols } = gridSpec();
+    const col = (W - 40 - (cols - 1) * 20) / cols;
+    const xs = [];
+    for (let k = 0; k < cols; k++) { const a = 20 + k * (col + 20); xs.push(a, a + col); } // outer edges (0 and W) left out
+    const dpr = window.devicePixelRatio || 1;
+    // the page scales with CSS 100vw; measure that same width (a visible scrollbar can make it differ from innerWidth), so the red lines sit on the content's edges
+    const vwPx = (() => { const p = document.createElement('div'); p.style.cssText = 'position:absolute;visibility:hidden;width:100vw;height:0'; document.body.appendChild(p); const w = p.getBoundingClientRect().width; p.remove(); return w || window.innerWidth; })();
+    const u = autoNow() ? 1 : vwPx / W;
+    grid.innerHTML = xs.map(() => '<i></i>').join('');
+    [...grid.children].forEach((l, i) => {
+      l.style.left = Math.round(xs[i] * u * dpr) / dpr + 'px';
+      l.style.width = (Math.max(1, Math.round(dpr)) / dpr) + 'px';
+    });
+    // column left edges as drawn (pixel-snapped), for CSS that must sit exactly on the grid: --gc0…, --gind = column 2 − column 1
+    { const R = document.documentElement.style, snap = x => Math.round(x * u * dpr) / dpr;
+      for (let k = 0; k < 12; k++) k < cols ? R.setProperty('--gc' + k, snap(xs[2 * k]) + 'px') : R.removeProperty('--gc' + k);
+      R.setProperty('--gind', (snap(xs[2]) - snap(xs[0])) + 'px');
+      const pk = cols === 12 ? 6 : cols === 6 ? 3 : 0; R.setProperty('--gindp', (snap(xs[2 * pk + 2]) - snap(xs[2 * pk])) + 'px'); } // indent inside the project text
+    // put "show grid" / "animations" exactly on the drawn (pixel-snapped) red lines
+    const px = x => Math.round(x * u * dpr) / dpr;
+    const lineW = Math.max(1, Math.round(dpr)) / dpr;
+    const gt = document.getElementById('gridToggle'), at = document.getElementById('animToggle');
+    const place = (el, x, alignRight) => {
+      if (alignRight) { el.style.left = 'auto'; el.style.right = (innerWidth - (px(x) + lineW)) + 'px'; }
+      else { el.style.right = 'auto'; el.style.left = px(x) + 'px'; }
+    };
+    if (cols === 12) { place(gt, xs[23], true); place(at, xs[21], true); } // desktop: right-aligned on the right edges of columns 12 and 11
+    else if (cols === 6) { place(gt, xs[11], true); place(at, xs[9], true); } // tablet: columns 6 and 5, right edges
+    else { place(gt, xs[0]); place(at, xs[0]); const tt = document.getElementById('toTop'); tt.style.left = 'auto'; tt.style.right = (innerWidth - px(xs[7])) + 'px'; } // mobile: column 1, stacked
+    if (cols !== 4) { const tt = document.getElementById('toTop'); tt.style.left = tt.style.right = ''; }
+    // home strip labels (auto layout): each word starts exactly on a drawn grid line, "view" ends exactly on the last one
+    //   desktop: columns 1, 3, 5, 7 · tablet: columns 1, 2, 3, 4
+    { const pat = document.getElementById('patterns'), lc = cols === 12 ? [0, 2, 4, 6, 8] : cols === 6 ? [0, 1, 2, 3, 4] : null;
+      if (pat && lc && autoNow()) {
+        const L = lc.map(k => px(xs[k * 2]));
+        pat.style.setProperty('--fn-l', L[0] + 'px');
+        pat.style.setProperty('--fn-r', (innerWidth - (px(xs[xs.length - 1]) + lineW)) + 'px');
+        for (let i = 0; i < 4; i++) pat.style.setProperty('--fn-w' + i, (L[i + 1] - L[i]) + 'px');
+      } else if (pat) ['--fn-l', '--fn-r', '--fn-w0', '--fn-w1', '--fn-w2', '--fn-w3'].forEach(v => pat.style.removeProperty(v)); }
+    // mobile footer row: five or more links spread evenly from the left edge of column 1 to the right edge of column 4
+    // (one per column no longer fits with "work" added: "index" ran into "contact")
+    const fl = [...document.querySelectorAll('.footer a:not(.to-top)')];
+    if (cols === 4 && fl.length <= 4) { // up to 4 links: each starts on its own column, the last ("contact") ends on the right edge of column 4
+      fl.forEach((a, i) => { const last = i === fl.length - 1; a.style.left = last ? 'auto' : px(xs[i * 2]) + 'px'; a.style.right = last ? (innerWidth - px(xs[7])) + 'px' : ''; });
+    } else if (cols === 4) {
+      const x0 = px(xs[0]), x1 = px(xs[7]) + lineW, ws = fl.map(a => a.offsetWidth), free = (x1 - x0) - ws.reduce((a, b) => a + b, 0);
+      let x = x0; fl.forEach((a, i) => { a.style.left = Math.round(x) + 'px'; a.style.right = ''; x += ws[i] + free / (fl.length - 1); });
+    } else fl.forEach(a => { a.style.left = ''; a.style.right = ''; });
+  };
+  snapGrid();
+  addEventListener('resize', snapGrid);
+  const toggle = document.getElementById('gridToggle');
+  toggle.addEventListener('click', () => {
+    const on = grid.classList.toggle('on');
+    toggle.textContent = on ? 'hide grid' : 'show grid';
+    toggle.setAttribute('aria-pressed', on);
+  });
+  document.addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return; if (e.key === 'g' && !e.metaKey && !e.ctrlKey) toggle.click(); });
+
+  // ---------- manifesto ----------
+  const lines = (C.manifesto && C.manifesto.lines) || [];
+  if (document.getElementById('mf')) document.getElementById('mf').innerHTML = lines.map(l => `<li tabindex="0"><span class="t m">${l}</span></li>`).join('');
+  if (document.getElementById('mf')) document.getElementById('mf').addEventListener('click', e => { const li = e.target.closest('li'); if (li) li.classList.toggle('open'); });
+
+  // ---------- thoughts (positions from the Figma frame) ----------
+  // the place of each category comes from the Figma frame; the names and projects come from content/thoughts.json
+  const CAT_POS = [{ top: 0, mtop: 0, xs: [0, 138] }, { top: 454, mtop: 202, xs: [20, 178, 336, 494] }, { top: 1264, mtop: 550, xs: [0, 158] }];
+  const cats = ((C.thoughts && C.thoughts.categories) || []).map((c, i) => {
+    const pos = CAT_POS[i] || { top: CAT_POS[CAT_POS.length - 1].top + (i - CAT_POS.length + 1) * 405, mtop: 550 + (i - CAT_POS.length + 1) * 348, xs: [] };
+    const list = (c.projects || []).map(String);
+    return { name: c.name, top: pos.top, mtop: pos.mtop, nums: list.map((n, j) => [n, list.length === pos.xs.length ? pos.xs[j] : j * 158]) };
+  });
+  const proj = n => { const i = PROJ.findIndex((P, k) => projNo(k + 1) === String(n).trim()); return `#project-${i >= 0 ? i + 1 : parseInt(String(n).slice(2), 10)}`; };
+  if (document.getElementById('th')) document.getElementById('th').innerHTML = cats.map(c => `
+    <div class="cat" style="--y:${c.top};--my:${c.mtop}">
+      <p class="t m">${c.name}</p>
+      <div class="nums">${c.nums.map(([n, y], i) => `<a class="t m" href="${proj(n)}" data-soon style="--y:${y};--my:${i * 73}">${n}</a>`).join('')}</div>
+    </div>`).join('');
+
+  // ---------- index ----------
+  document.getElementById('ix').innerHTML = Array.from({length: NP}, (_, i) => {
+    const n = projNo(i + 1);
+    return `<li><span>${n}</span><span><span class="dk">ICON ${i + 1}</span><span class="mo">icon${i + 1}</span></span><a href="#project-${i + 1}" data-soon aria-label="view project ${n}">view</a></li>`;
+  }).join('');
+
+  // ---------- submit your project ----------
+  const mailForm = document.getElementById('sbMail'), email = document.getElementById('sbEmail'), go = document.getElementById('sbGo');
+  const drop = document.getElementById('sbDrop'), file = document.getElementById('sbFile'), dropTxt = document.getElementById('sbDropTxt');
+  const resetSubmit = () => { mailForm.hidden = false; drop.hidden = true; email.value = ''; email.hidden = false; go.hidden = true; drop.className = 'sb-step sb-drop'; dropTxt.textContent = ((C.general || {}).submit || {}).drop_text || 'Drag and drop your project'; file.value = ''; };
+  const validMail = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
+  mailForm.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!go.hidden) { mailForm.hidden = true; drop.hidden = false; drop.focus(); return; }
+    if (validMail()) { email.hidden = true; go.hidden = false; go.focus(); }
+    else { email.focus(); email.setCustomValidity('Please enter a valid e-mail'); email.reportValidity(); email.setCustomValidity(''); }
+  });
+  email.addEventListener('blur', () => { if (validMail()) { email.hidden = true; go.hidden = false; } });
+  const take = f => { if (!f) return; drop.classList.remove('over'); drop.classList.add('done'); dropTxt.textContent = `${f.name} — ready. (This preview doesn’t upload files yet.)`; };
+  file.addEventListener('change', () => take(file.files[0]));
+  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','dragend'].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove('over')));
+  drop.addEventListener('drop', e => { e.preventDefault(); take(e.dataTransfer.files[0]); });
+
+
+  // ---------- project 0.001: pattern columns (x, y from the Figma frame) ----------
+  const pats = [[20,5002],[1442,5002],[1600,5791],[810,5002],[178,5160],[1126,5160],[1758,5160],[1284,5478],[336,5476],[494,5160],[968,5634],[652,5318]];
+  // tablet (Project 1 - 1024x): six 148px columns
+  const tpats = [[19,6104],[186,6680],[354,7028],[522,6456],[690,7256],[858,6104]];
+  // every column uses the project 0.001 pattern
+  // ---------- projects 0.001 – 0.008: same composition, own icon + pattern ----------
+  const projHTML = n => {
+    const no = projNo(n), P = projOf(n);
+    // the project's colour for its icons and pattern strips (CMS: "color", a hex like #0a0a0a). Any other colour than the default
+    // repaints them through a CSS mask; pages opened straight from the disk (file://) cannot use masks, so they keep the drawn colours
+    const pc = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test((P.color || '').trim()) ? P.color.trim().toLowerCase() : '';
+    const tint = pc && pc !== '#0a0a0a' && location.protocol !== 'file:';
+    const ink = (src, cls = '') => tint ? ` class="ink${cls}" style="--m:url('${src}')"` : (cls ? ` class="${cls.trim()}"` : '');
+    const fillSrc = asset(P.icon_fill) || `assets/icon-${n}-fill.svg`, outSrc = asset(P.icon_outline) || `assets/icon-${n}-outline.svg`, patSrc = asset(P.pattern) || `assets/pattern-${n}-v.png`;
+    const body = (P.text || '').replace(/<p>/g, '<p class="t ind">') + '\n    <p class="t">scroll</p>';
+    const photo = n === 2 ? { x: 966, o: 125, s: 950 } : { x: 966, o: 152, s: 928 };   // project 2 places the photo a little larger
+    const fx = n === 1 ? [987, -3] : [968, 20];
+    // a photo is "assets/x.webp" or { image: "assets/x.webp", crop: "30% 50%" } — crop = which part shows when tablet/mobile crop it to a square
+    const photos = (P.photos || []).map(ph => typeof ph === 'string' ? { src: asset(ph) } : { src: asset(ph && ph.image), crop: ph && ph.crop }).filter(ph => ph.src);
+    if (!photos.length) photos.push({ src: 'assets/eikona.webp' });
+    const cropOf = c => /^\s*-?[\d.]+%\s+-?[\d.]+%\s*$/.test(c || '') ? c.trim() : '50% 50%';
+    // each extra photo adds one screen of scrolling: 1080 (desktop) / 1366 (tablet) / 424 (mobile: 400 photo + 24 gap)
+    // desktop: the 2nd big icon comes half a screen after the 1st (1230 + 540); the first photo starts coming in once it has stuck
+    const ICON2_Y = 1770, PHOTO_Y = ICON2_Y + 1080 - 152, SHIFT = PHOTO_Y - 2311;
+    const photoLayers = photos.map((f, k) => `<div class="pj-lay ph${k ? ' ph-more' : ''}${k % 2 ? '' : ' at-right'}" style="--crop:${cropOf(f.crop)};--k:${k};--s:${photo.s};--y:${PHOTO_Y + k * 1080};--x:${k % 2 ? fx[1] : fx[0]};--tx:28;--ty:${4769 + k * 1366}"><div class="pj-stick" style="--o:${photo.o};width:calc(${photo.s} * var(--u));height:calc(${photo.s} * var(--u))"><img class="pj-photo" src="${f.src}" alt="${(P.title || no).replace(/"/g, '&quot;')} — photo ${k + 1}"></div></div>`).join('\n  ');
+    return `
+<section class="view pg pj" id="v-project-${n}" data-title="${no}" style="--np:${photos.length - 1};--shift:${SHIFT}${pc ? `;--pc:${pc}` : ''}">
+  <div class="pj-out" aria-hidden="true"><img src="${outSrc}"${ink(outSrc)} alt=""></div>
+  ${photoLayers}
+  <div class="pj-lay f1 tst at-right" style="--y:${ICON2_Y};--x:${fx[0]};--tx:522;--ty:3670;--tt:2788;--to:882;--ts:486"><div class="pj-stick" style="--o:211"><img src="${fillSrc}"${ink(fillSrc, ' pj-fill')} alt=""></div></div>
+  <div class="pj-lay f2 tst" style="--y:1230;--x:${fx[1]};--tx:18;--ty:1693;--tt:1297;--to:396;--ts:0"><div class="pj-stick" style="--o:211"><img src="${fillSrc}"${ink(fillSrc, ' pj-fill')} alt=""></div></div>
+  <div class="pj-lay f3 t-only tst" style="--tx:18;--ty:2179;--tt:1297;--to:882;--ts:486"><div class="pj-stick"><img src="${fillSrc}"${ink(fillSrc, ' pj-fill')} alt=""></div></div>
+  <div class="pj-lay f4 t-only tst" style="--tx:522;--ty:3186;--tt:2788;--to:398;--ts:0"><div class="pj-stick"><img src="${fillSrc}"${ink(fillSrc, ' pj-fill')} alt=""></div></div>
+  <h2 class="t m pj-title">${P.title || 'Studying the ICON ' + no}</h2>
+  <div class="pj-body s">${body}</div>
+  <a class="t xl pj-next" href="#project-${n % NP + 1}"><span>next →</span><span>${projNo(n % NP + 1)}</span></a>
+  <div class="pj-pats" aria-hidden="true">${pats.map(([x, y], i) => `<div style="--k:${Math.round((x - 20) / 158.17)};left:calc(${x} * var(--u));top:calc((${y} + ${SHIFT} + var(--np) * 1080) * var(--u));${tpats[i] ? `--tx:${tpats[i][0]};--ty:${tpats[i][1]}` : ''}"><img src="${patSrc}"${ink(patSrc, ' pat')} alt="" loading="lazy"></div>`).join('')}</div>
+</section>`;
+  };
+  document.getElementById('projects').outerHTML = Array.from({length: NP}, (_, i) => projHTML(i + 1)).join('');
+  document.querySelectorAll('.pj-pats img').forEach(i => i.style.setProperty('--pat', `url("${i.getAttribute('src')}")`)); // (18/12) for the repeating wide strip
+  // (18/12) desktop strip: the project's fill icon as a 13 px tile (12 px icon + 1 px gap), repeated over the whole strip
+  document.querySelectorAll('.pj').forEach(pj => { const f = pj.querySelector('img.pj-fill'), strips = pj.querySelectorAll('.pj-pats > div:nth-child(12) img, .pj-pats > div:nth-child(5) img, .pj-pats > div:nth-child(1) img'); const src = f && f.getAttribute('src'); if (!src || !strips.length) return;
+    fetch(src).then(r => r.text()).then(t => { const d = new DOMParser().parseFromString(t, 'image/svg+xml').documentElement; if (!d || d.nodeName.toLowerCase() !== 'svg') return;
+      if (!d.getAttribute('viewBox')) d.setAttribute('viewBox', `0 0 ${parseFloat(d.getAttribute('width')) || 24} ${parseFloat(d.getAttribute('height')) || 24}`);
+      d.setAttribute('x', '0'); d.setAttribute('y', '0'); d.setAttribute('width', '12'); d.setAttribute('height', '12');
+      const tile = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13">${new XMLSerializer().serializeToString(d)}</svg>`;
+      strips.forEach(strip => { strip.style.setProperty('--tile', `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(tile)}")`); strip.classList.add('tiled'); }); }).catch(() => {}); }); // desktop uses the 12th strip, tablet the 5th, mobile the 1st
+  // desktop: the project texts ("Studying the ICON …" … "scroll") sit at the bottom of the opening screen —
+  // "scroll" ends twice as far above "manifesto" as "manifesto" is above the bottom
+  const setBodyH = () => document.querySelectorAll('.pj').forEach(pj => { const b = pj.querySelector('.pj-body'); if (b && b.offsetHeight) pj.style.setProperty('--bh', b.offsetHeight + 'px'); });
+  addEventListener('resize', setBodyH); addEventListener('load', setBodyH); addEventListener('hashchange', () => requestAnimationFrame(setBodyH));
+  if (document.fonts) document.fonts.ready.then(setBodyH);
+  requestAnimationFrame(setBodyH);
+  // projects: the big icons and the photos sit in the middle of the space between the header and the footer.
+  // --hb = bottom of the header text, --fb = top of the footer text (mobile: top of "show grid", the lowest thing at the bottom)
+  const setFrame = () => {
+    const vis = el => el && !el.hidden && getComputedStyle(el).display !== 'none';
+    const hb = Math.max(...[hLogo, hTitle].filter(vis).map(e => e.getBoundingClientRect().bottom), 0);
+    let fb = innerHeight;
+    if (innerWidth <= 600) { const g = document.getElementById('gridToggle'); if (vis(g)) fb = g.getBoundingClientRect().top; }
+    else fb = innerHeight - 20; // desktop/tablet: the footer is at the top now, so the frame ends 20 px above the bottom of the window
+    document.documentElement.style.setProperty('--hb', hb + 'px');
+    document.documentElement.style.setProperty('--fb', (innerHeight - fb) + 'px'); // distance of the footer text from the bottom
+    // tablet project photos (17/12): centred and on the grid — the widest of 6, 4 or 2 middle columns that fits between header and footer
+    if (innerWidth > 600 && innerWidth <= 1024) {
+      const W = document.documentElement.clientWidth, c = (W - 140) / 6, A = hb > 0 ? fb - hb - 40 : innerHeight;
+      const n = [6, 4, 2].find(k => k * c + (k - 1) * 20 <= A) || 2, S = Math.min(n * c + (n - 1) * 20, A);
+      document.documentElement.style.setProperty('--pjS', S + 'px');
+      document.documentElement.style.setProperty('--pjL', (W - S) / 2 + 'px');
+    }
+  };
+  addEventListener('resize', setFrame); addEventListener('load', setFrame); addEventListener('hashchange', () => requestAnimationFrame(setFrame));
+  if (document.fonts) document.fonts.ready.then(setFrame);
+  requestAnimationFrame(setFrame);
+  // photos that are not square (e.g. 3:2) take their own shape instead of the square frame
+  document.querySelectorAll('.pj-lay.ph .pj-photo').forEach(img => {
+    const tag = () => { const ar = img.naturalWidth / img.naturalHeight; if (!ar) return; const lay = img.closest('.pj-lay');
+      lay.style.setProperty('--ar', ar.toFixed(4)); lay.classList.toggle('free', Math.abs(ar - 1) > 0.05); };
+    if (img.complete) tag(); else img.addEventListener('load', tag);
+  });
+  // links typed in the CMS open in a new tab
+  document.querySelectorAll('.view a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+
+  // ---------- mobile home (Home - 440x956): text, order and icons from the mobile Figma frame ----------
+  // icons are placeholders (icon 0.001) until the real icon files arrive
+  const L = (href, t) => `<a href="${href}" target="_blank" rel="noopener">${t}</a>`;
+  const M = [
+    ['t', 'It always starts by accident'],
+    ['b', `Back in the 15th century, they tell us, a ${L('https://www.througheternity.com/en/blog/history/domus-aurea-neros-palace-in-rome.html','young man went out walking')} on the Esquiline Hill in Rome. He tripped and fell into a hole, and found himself in a kind of cave decorated with stunning art.`, 'col1'],
+    ['b', 'When he found his way out of the cave, he told his friends and family, and before long, news of the cave spread throughout Renaissance Rome.', 'col1'],
+    ['b', 'It wasn’t really a cave. Instead, it was part of the vast buried palace of the Emperor Nero, the Domus Aurea he had built after this devastating fire that swept away the existing buildings and created space for his new project.', 'out1'],
+    ['b', `The word ${L('https://en.wikipedia.org/wiki/Grotesque','grotesque')} comes from this discovery. The English word comes from the Italian grottesca, which was used to describe the extravagant decorative art being found in caves, or grotte. The caves in question were in fact the seemingly endless buried rooms of the Domus Aurea, Nero’s Golden House.`, 'col2'],
+    ['b', 'Before long, the biggest artists of the day were having laborers dig into the roof of the palace and lower them down on boards so they could study the weird Roman art by torchlight.', 'col2'],
+    ['b', 'Michelangelo started drawing his own grotesques, incorporating the imaginative figures into the work he was performing in churches and palaces throughout Italy. The Renaissance had been in many ways inspired by the harmony and proportion of classical Greek and Roman art, so discovering this less mannered, more chaotic and creative side to classical art was a revelation to the world’s greatest artists.'],
+    ['b', 'It’s not hard to imagine the wonder of a young man wandering alone through a gloomy cave and discovering 1500 year old art unlike anything he would have ever seen in his life before. Or the wonder of the artists came after him, encountering a whole new vision of what art could be and what it do.', 'col1'],
+    ['t', 'The brain is a complex system'],
+    ['b', 'And Flow is a complex phenomenon that seems to involve several different brain systems.', 'col1'],
+    ['b', `${L('https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7983950/','This 2020 study')} identifies the brain’s default mode network, the central executive network, and the salience network as interacting with one another to produce several of the characteristics of Flow, including high focus, low self-awareness, and an experience of subjective time speeding up.`, 'col1'],
+    ['b', 'The default mode network, the part of your brain that allows your mind to wander and be distracted, gets powered down, while the central executive network, which allows you to focus, activates more.', 'col2'],
+    ['b', 'The salience network, which helps the brain filter between relevant and irrelevant information, also activates, allowing you to drown out distractions and lose yourself in the process.', 'col2'],
+    ['b', 'You can perform all the MRI scans in the world, but it will never stop feeling like magic. Like love, like the spiritual experiences it resembles, Flow loses none of its mystery and power by the attempt to explain it.'],
+    ['b', 'You can’t make it happen. But you can make it more likely.', 'col1'],
+    ['b', '· Crucially, you need to enjoy what you’re doing. You need to care enough to do it for its own sake, not for some extrinsic reward like money or status.', 's'],
+    ['b', '· You need a clear goal. Write a complete article, finish coding an algorithm, bake a cake. You need a point to aim for.', 's'],
+    ['b', '· Start with a ritual. Maybe you light a candle. Maybe you say a prayer. Maybe you do a series of stretches. Whatever it is, doing it repeatedly will train your brain to focus on the task ahead.', 's'],
+    ['b', '· Cut out distractions. It sounds obvious, but put the phone away. Shut the door. Do whatever you have to do to carve out the time you need.', 's'],
+    ['t', 'There is no better feeling than this.'],
+    ['b', 'This is when the ego dissolves, a kind of meditation in which you’re conscious only of what you’re doing, not of who you are.', 'col1'],
+    ['b', 'And it’s effortless. The words are already there, like Michelangelo’s angel in the marble. I just have to write them down. No wonder many artists have developed spiritual beliefs around this phenomenon; it really does feel like it’s coming from somewhere outside you, and you become a conduit for it. Nothing more.', 'col1'],
+    ['t', 'That’s not to say it’s easy.'],
+    ['b', `Bach used to write Jesus Juva ( Jesus, help in Latin) at the ${L('http://www.presbymusings.com/2020/10/jesus-juva.html','start of his manuscripts,')} knowing he couldn’t do it alone. Whether it’s Jesus or Homer’s ${L('https://web.ics.purdue.edu/~felluga/translation.html','singing muse')} or Milton taking ${L('https://www.academia.edu/45204285/_Dictates_to_me_slumbring_Dictation_and_Inspiration_in_Paradise_Lost','direct dictation')} from God and, as blind as Homer was, dictating it in turn to his daughters, we all feel it as something outside us.`, 'col1'],
+    ['b', 'We all have that uncanny feeling of being handed something already finished from some invisible source, whether a demon or a god.', 'col1'],
+    ['b', `Iris Murdoch said that ${L('https://libquotes.com/iris-murdoch/quote/lbd1y6o','every book is the wreck of a perfect idea')}. Every finished piece is in some sense a disappointment. You don’t know, once you pick up the pen, where it’s going to take you, and stories have their own ideas and their own destinies, much as I assume sculptures and paintings and songs do, too.`, 'ms out1'],
+    ['b', 'It happens by accident. It happens by itself. A hole opens up at your feet, and you plunge into it and find yourself surrounded by the beautiful and the grotesque.', 'ms col2'],
+    ['b', 'It isn’t about you. Not really. It’s about what has chosen you to bring it to life, to carry it up into the daylight from the vast haunted caves we all psychologically share.', 'col2'],
+    ['b', 'Hours pass. You return from wherever you were, finding the finished article sitting on the desk or blinking on the laptop screen in front of you, with very little idea of how it came to be there in the first place.'],
+    ['b', `It’s the same magic we were seeking in dripping caves ${L('https://medium.com/the-generator/into-darkness-ai-and-the-death-of-the-artist-56f9a5832275','15,000 years ago')}. A mysterious connection to a mind not our own, one older and vaster than any of us. Interpreted through the centuries according to the dominant theology and philosophy of the time, without its basic nature ever changing.`, 'col1'],
+    ['t', 'It’s mysterious. It’s magic. But it’s real.'],
+    ['b', 'Somewhere in all of us there’s a buried palace filled with the beautiful ad the grotesque. It’s our job to find it.', 'col1'],
+    ['src']
+  ];
+  { // mobile texts from content/home.json, in order (titles and paragraphs; the icons stay where they are)
+    const MT = (C.home && C.home.mobile) || []; let j = 0;
+    M.forEach(e => { if (e[0] === 't' || e[0] === 'b') { const v = MT[j++]; if (v && v.text != null) e[1] = inline(v.text); } });
+  }
+  let firstTitle = true;
+  const icBox = (h, inner) => `<div class="ic" style="height:calc(${h} * var(--u))" aria-hidden="true">${inner}</div>`;
+  document.getElementById('mHome').innerHTML = M.map(([k, a, c, d]) => {
+    if (k === 'top') return '<div class="top" aria-hidden="true"><img class="swap" src="assets/icon-1-fill.svg" alt=""></div>';
+    if (k === 't') { const pad = firstTitle; firstTitle = false; return `<p class="t ttl${pad ? ' pad30' : ''}">${a}</p>`; }
+    if (k === 'b' && c === 'col2') return `<p class="t p col2">${a}</p>`; // 'col2': no indent, the whole paragraph on column 2
+    if (k === 'b' && c === 'col1') return `<p class="t p">${a}</p>`; // 'col1': no indent, the whole paragraph on column 1
+    if (k === 'b' && c === 'mob') return `<p class="t mob48 ind">${a}</p>`; // 'mob': the M (Mob) character style, 48 / 57
+    if (k === 'b') return c === 's' ? `<p class="t s hang">${a}</p>` : `<p class="t p ind${c ? ' ' + c : ''}">${a}</p>`; // 's': the S character style instead of P; first line on column 1, the rest on column 2
+    if (k === 'src') return `<p class="t s src">Source: <a href="https://medium.com/the-generator/into-darkness-ai-and-the-death-of-the-artist-56f9a5832275" target="_blank" rel="noopener">medium.com/the-generator/into-darkness-ai-and-the-death-of-the-artist</a></p>`;
+    const num = a ? a.match(/0\.00(\d)/)?.[1] : null;
+    if (k === 'fill') return icBox(384, `<img src="assets/icon-${num}-fill.svg" alt="">`);
+    if (k === 'outline') return icBox(c || 448, `<img src="assets/icon-${num}-outline.svg" alt="" style="${d ? `width:calc(${d} * var(--u));height:calc(${d} * var(--u))` : ''}">`);
+    if (k === 'tiles') return icBox(c || 448, `<div class="tiles" style="background-image:url(assets/icon-${num}-outline.svg)${d ? `;width:calc(${d} * var(--u));height:calc(${d} * var(--u));background-size:calc(${d} * var(--u) / 7)` : ''}"></div>`);
+    if (k === 'info') return Array.from({length: 8}, (_, i) => `<div class="info s"><span>information: Rich in love</span><span>name: icon 0.00${i + 1}</span><a href="#project-${i + 1}" data-soon>view</a></div>`).join('');
+  }).join('');
+  { // mobile: wrap the two Iris Murdoch paragraphs so they stick together
+    const ms = document.querySelectorAll('#mHome p.ms');
+    if (ms.length === 2) { const w = document.createElement('div'); w.className = 'mstick'; ms[0].before(w); w.append(ms[0], ms[1]); }
+  }
+
+  // "all icons outline swap animation": the outline icon cycles through 0.001 → 0.008
+  {
+    const swaps = () => document.querySelectorAll('img.swap');
+    const SW = PROJ.map((P, i) => asset(P.icon_fill) || `assets/icon-${i + 1}-fill.svg`); if (!SW.length) SW.push('assets/icon-1-fill.svg'); // (18/12) fill instead of outline
+    SW.forEach(src => { const im = new Image(); im.src = src; }); // preload
+    let k = 1, timer = null;
+    // runs regardless of the OS "reduce motion" setting; the "animations on / off" button controls it
+    const start = () => { if (!timer) timer = setInterval(() => { k = k % SW.length + 1; swaps().forEach(im => { im.src = SW[k - 1]; }); }, 800); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const btn = document.getElementById('animToggle');
+    const set = on => {
+      on ? start() : stop();
+      document.body.classList.toggle('no-anim', !on);
+      btn.textContent = on ? 'animations on' : 'animations off';
+      btn.setAttribute('aria-pressed', on);
+      try { localStorage.setItem('anim', on ? '1' : '0'); } catch (e) {}
+    };
+    let saved = '1'; try { saved = localStorage.getItem('anim') ?? '1'; } catch (e) {}
+    set(saved !== '0');
+    btn.addEventListener('click', () => set(!timer));
+  }
+
+  // TO TOP (mobile footer)
+  document.getElementById('toTop').addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // ---------- router (plain #names) ----------
+  const hTitle = document.getElementById('hTitle'), hLogo = document.getElementById('hLogo'), hClose = document.getElementById('hClose');
+  // desktop auto layout: the header title stays 220 px while it keeps at least TITLE_GAP from SW.
+  // When it doesn't, the title loses its inner vowels, keeping its first and last letter (wednesday → wdnsdy); if even that doesn't fit, it gets smaller.
+  const TITLE_GAP = 158, TITLE_GAP_T = 147; // desktop: one grid column + gutter at 1918; tablet: one column at 1024 (the Figma gap after "wednesday" is 165)
+  function fitTitle() {
+    const full = hTitle.dataset.full = hTitle.textContent === hTitle.dataset.short ? hTitle.dataset.full : hTitle.textContent;
+    hTitle.style.fontSize = hTitle.style.lineHeight = ''; hTitle.textContent = full; hTitle.removeAttribute('aria-label');
+    if (innerWidth <= 600 || hLogo.hidden) return; // fixed header size (17/12): desktop and every tablet page shorten the title instead of scaling
+    const gap = innerWidth > 1024 ? TITLE_GAP : TITLE_GAP_T, fs = parseFloat(getComputedStyle(hTitle).fontSize), lh = parseFloat(getComputedStyle(hTitle).lineHeight);
+    // measured from the bar's right edge, not from SW itself: a title that is too wide pushes SW out of place
+    const bar = hTitle.parentElement, cs = getComputedStyle(bar);
+    const room = () => bar.getBoundingClientRect().right - parseFloat(cs.paddingRight) - hLogo.getBoundingClientRect().width - hTitle.getBoundingClientRect().left - gap;
+    if (hTitle.scrollWidth <= room()) return;
+    // every title: the vowels go, but the first and the last letter always stay (index → indx, manifesto → mnfsto)
+    const short = full.length > 2 ? full[0] + full.slice(1, -1).replace(/[aeiou]/gi, '') + full.slice(-1) : full;
+    if (short !== full) {
+      hTitle.textContent = hTitle.dataset.short = short; hTitle.setAttribute('aria-label', full);
+      if (hTitle.scrollWidth <= room()) return;
+    }
+    // home: when the day doesn't fit even without vowels, only its first and last letter stay (wednesday → wy), still at full size
+    if (full.length > 2 && !/\d/.test(full)) { // every title now (17/12); numbers (0.001) stay whole
+      hTitle.textContent = hTitle.dataset.short = full[0] + full.slice(-1); hTitle.setAttribute('aria-label', full);
+      if (hTitle.scrollWidth <= room()) return;
+    }
+    // the header never changes size (17/12): if it still doesn't fit, the title just sits closer to SW
+  }
+  addEventListener('resize', fitTitle);
+  if (document.fonts) document.fonts.ready.then(fitTitle);
+  // (18/12) desktop home opening screen: when "pillows" and "index" come closer than TITLE_GAP, "pillows" loses its vowels like the header title (pillows → pllws → ps)
+  function fitIntro() {
+    for (const sel of ['#homeIntro > a', '#v-home .home-continue > a']) { const [pl, ix] = document.querySelectorAll(sel); if (pl && ix) fitPair(pl, ix); } // the opening screen and the end of home (18/12)
+  }
+  function fitPair(pl, ix) {
+    const full = 'pillows'; pl.textContent = full; pl.removeAttribute('aria-label');
+    if (innerWidth <= 600 || !document.body.classList.contains('on-home')) return;
+    const fits = () => ix.getBoundingClientRect().left - pl.getBoundingClientRect().right >= (innerWidth > 1024 ? TITLE_GAP : TITLE_GAP_T); // tablet too (18/12)
+    if (fits()) return;
+    for (const t of [full[0] + full.slice(1, -1).replace(/[aeiou]/gi, '') + full.slice(-1), full[0] + full.slice(-1)]) {
+      pl.textContent = t; pl.setAttribute('aria-label', full); if (fits()) return; }
+  }
+  addEventListener('resize', fitIntro); addEventListener('hashchange', () => requestAnimationFrame(fitIntro));
+  if (document.fonts) document.fonts.ready.then(fitIntro); setTimeout(fitIntro, 300);
+  function route() {
+    const key = { pillows: 'work' }[location.hash.slice(1)] || location.hash.slice(1); // #pillows opens the work page (#work still works too)
+    const v = document.getElementById('v-' + key) || document.getElementById('v-home');
+    if (/^project-/.test(key) && !document.getElementById('v-' + key)) return; // not built yet — handled by the notice
+    document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x === v));
+    const closeMode = v.dataset.close === '1';
+    // home: the title is the visitor's weekday, in English and lower case (monday, tuesday …), on their own clock
+    hTitle.textContent = v.id === 'v-home' ? new Date().toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase() : v.dataset.title; document.body.classList.toggle('closing', closeMode); document.body.classList.toggle('on-home', v.id === 'v-home'); document.body.classList.toggle('on-work', v.id === 'v-work'); document.body.classList.toggle('on-project', v.classList.contains('pj')); document.body.classList.toggle('short', ['v-manifesto','v-index','v-contact','v-submit','v-thoughts'].includes(v.id));
+    hLogo.hidden = closeMode; hClose.hidden = !closeMode;
+    document.querySelectorAll('.footer a').forEach(a => { if (a.dataset.nav === v.id.slice(2)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.title = (hTitle.textContent || v.dataset.title || 'submit your project') + ' — ' + hLogo.textContent;
+    snapGrid(); fitTitle();
+    if (v.id === 'v-submit') { resetSubmit(); setTimeout(() => email.focus(), 50); }
+    window.scrollTo(0, 0);
+  }
+
+  addEventListener('hashchange', route); route();
+  // mobile home (17/12): at the top, header 1 is the column under the title (body.h1-col); it scrolls away with the page,
+  // and after ~32 px the usual header 1 takes over (hidden while scrolling down, back on scroll up)
+  { const col = () => { const b = document.body, de = document.documentElement, y = Math.max(0, scrollY);
+      const desk = innerWidth > 1024; // desktop too (18/12): the column is XL, three lines of 200
+      const lim = (parseFloat(getComputedStyle(de).getPropertyValue('--hb')) || 90) + (desk ? 734 : 110); // until the whole column has scrolled out of the screen
+      const on = innerWidth <= 600 && b.classList.contains('on-home') && y < lim; // (18/12) desktop: back to header 1 on top, no column
+      b.classList.toggle('h1-col', on);
+      de.style.setProperty('--sy', (on ? y : 0) + 'px'); de.style.setProperty('--colo', '1'); }; // it just moves with the page, no fading
+    addEventListener('scroll', col, { passive: true }); addEventListener('resize', col); addEventListener('hashchange', () => requestAnimationFrame(col)); requestAnimationFrame(col); }
+  // header 1 (17/12): hide while scrolling down, show again on any scroll up (and near the top, on a new page, or while the project menu is open)
+  { let lastY = scrollY;
+    addEventListener('scroll', () => { const y = scrollY, b = document.body;
+      if (b.classList.contains('on-home') && innerWidth <= 600 && y >= 40 && y > lastY) b.classList.add('h1-hide'); // mobile home: after the column has gone, header 1 stays away while scrolling down
+      else if (y < 40 || document.querySelector('.pmenu.open')) b.classList.remove('h1-hide');
+      else if (y > lastY + 4) b.classList.add('h1-hide');
+      else if (y < lastY - 4) b.classList.remove('h1-hide');
+      if (Math.abs(y - lastY) > 4) lastY = y; }, { passive: true });
+    addEventListener('hashchange', () => { document.body.classList.remove('h1-hide'); lastY = 0; }); }
+  // SW sits exactly on the grid (17/12): the letters' own side space (S on the left, W on the right) is taken out, so the ink touches the grid lines
+  { const cv = document.createElement('canvas').getContext('2d');
+    const swFit = () => { const el = document.getElementById('hLogo'); if (!el || el.hidden) return;
+      const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), ls = parseFloat(cs.letterSpacing) || 0, txt = el.textContent.trim();
+      cv.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+      const m = cv.measureText(txt), lsb = -m.actualBoundingBoxLeft, rsb = m.width - m.actualBoundingBoxRight + ls;
+      el.style.marginLeft = -lsb + 'px'; el.style.marginRight = -rsb + 'px'; };
+    addEventListener('resize', swFit); addEventListener('load', swFit); addEventListener('hashchange', () => requestAnimationFrame(swFit));
+    if (document.fonts) document.fonts.ready.then(swFit); requestAnimationFrame(swFit); }
+  // image counter (17/12): "03 / 13" on pillows and project pages — which image is shown, out of how many
+  { const pc = document.createElement('div'); pc.id = 'imgCount'; pc.className = 't xs nowrap'; pc.setAttribute('aria-hidden', 'true'); document.body.appendChild(pc);
+    const stopsNow = () => {
+      const b = document.body, view = document.querySelector('.view.on'), st = [];
+      if (!view || !(b.classList.contains('on-work') || b.classList.contains('on-project'))) return st;
+      const add = (box, fixedEl) => { if (!box || !fixedEl || !box.getClientRects().length) return;
+        const cs = getComputedStyle(fixedEl), top = parseFloat(cs.top) || 0;
+        st.push(Math.max(0, Math.round(box.getBoundingClientRect().top + scrollY + (cs.position === 'sticky' ? parseFloat(cs.marginTop) || 0 : 0) - top))); };
+      if (b.classList.contains('on-work')) view.querySelectorAll('.pat').forEach(p => add(p, p.querySelector('.footnote')));
+      else view.querySelectorAll('.pj-lay.ph').forEach(l => add(l, l.querySelector('.pj-stick')));
+      return st.sort((a, c) => a - c);
+    };
+    let raf = 0;
+    const upd = () => { raf = 0; const st = stopsNow();
+      if (st.length < 2) { pc.hidden = true; return; }
+      const max = document.documentElement.scrollHeight - innerHeight, y = Math.min(scrollY, max) + 4;
+      const i = Math.max(1, st.filter(s => s <= y || s > max && y >= max).length);
+      const pad = n => String(n).padStart(2, '0');
+      pc.textContent = pad(i) + ' of ' + pad(st.length); pc.hidden = false;
+    };
+    const q = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); addEventListener('hashchange', () => setTimeout(upd, 60)); addEventListener('load', upd); setTimeout(upd, 300); }
+  // contact: "send" opens the visitor's mail app with the message, addressed to jsalasidis@gmail.com
+  { const f = document.getElementById('ctForm');
+    if (f) f.addEventListener('submit', e => {
+      e.preventDefault();
+      const msg = f.querySelector('.ct-msg').value.trim(); if (!msg) { f.querySelector('.ct-msg').focus(); return; }
+      const a = document.createElement('a');
+      a.href = 'mailto:jsalasidis@gmail.com?subject=' + encodeURIComponent('Message from SW') + '&body=' + encodeURIComponent(msg);
+      a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+    }); }
+  // arrow keys (17/12): on pillows and project pages, ↓ / ↑ go to the next / previous image (each press = one image)
+  addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)) return;
+    const b = document.body, view = document.querySelector('.view.on');
+    if (!view || !(b.classList.contains('on-work') || b.classList.contains('on-project'))) return;
+    const stops = [];
+    const add = (box, fixedEl) => { // scroll position where the image is whole in its place
+      if (!box || !fixedEl || !box.getClientRects().length) return;
+      const cs = getComputedStyle(fixedEl), top = parseFloat(cs.top) || 0;
+      const natural = box.getBoundingClientRect().top + scrollY + (cs.position === 'sticky' ? parseFloat(cs.marginTop) || 0 : 0);
+      stops.push(Math.max(0, Math.round(natural - top)));
+    };
+    if (b.classList.contains('on-work')) view.querySelectorAll('.pat').forEach(p => add(p, p.querySelector('.footnote')));
+    else view.querySelectorAll('.pj-lay.ph').forEach(l => add(l, l.querySelector('.pj-stick')));
+    if (!stops.length) return;
+    stops.sort((a, c) => a - c);
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    const t = e.key === 'ArrowDown' ? stops.find(s => s > y + 4 && s <= max + 4) : [0, ...stops].reverse().find(s => s < y - 4);
+    if (t === undefined) return; // past the last / before the first: normal scrolling
+    e.preventDefault();
+    scrollTo({ top: Math.min(t, max), behavior: 'smooth' });
+  });
+  { const d = document.getElementById('fDay'); if (d) d.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase(); } // footer (17/12): the visitor's weekday, first on the left, leads to the home page
+
+  // ---------- project number menu ----------
+  const pMenu = document.getElementById('pMenu');
+  let pmTimer, pmOpenedAt = 0;
+  const pmPlace = () => {
+    const r = hTitle.getBoundingClientRect(), u = innerWidth > 600 && document.documentElement.classList.contains('auto') ? 1 : innerWidth / (innerWidth <= 600 ? 440 : innerWidth <= 1024 ? 1024 : 1918);
+    pMenu.style.left = (innerWidth <= 600 ? r.right - pMenu.offsetWidth : r.left) + 'px'; // mobile: the list ends with the number, on the right edge of the grid
+    pMenu.style.top = (innerWidth > 1024 ? r.top + 187 * u : r.bottom + 24 * u) + 'px'; // desktop: Figma overlay offset (0, 187)
+  };
+  const pmOpen = () => {
+    if (!document.body.classList.contains('on-project')) return;
+    clearTimeout(pmTimer);
+    const cur = location.hash.slice(1);
+    pMenu.innerHTML = Array.from({ length: NP }, (_, i) => i + 1).filter(n => 'project-' + n !== cur)
+      .map(n => `<a href="#project-${n}">${projNo(n)}</a>`).join('');
+    if (!pMenu.classList.contains('open')) pmOpenedAt = Date.now();
+    pmPlace(); pMenu.classList.add('open');
+  };
+  const pmClose = (delay = 120) => { clearTimeout(pmTimer); pmTimer = setTimeout(() => pMenu.classList.remove('open'), delay); };
+  const pmA11y = () => { const on = document.body.classList.contains('on-project');
+    if (on) { hTitle.tabIndex = 0; hTitle.setAttribute('role', 'button'); hTitle.setAttribute('aria-haspopup', 'true'); }
+    else { hTitle.removeAttribute('tabindex'); hTitle.removeAttribute('role'); hTitle.removeAttribute('aria-haspopup'); } };
+  pmA11y(); addEventListener('hashchange', () => setTimeout(pmA11y));
+  hTitle.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && document.body.classList.contains('on-project')) { e.preventDefault(); pmOpen(); const a = pMenu.querySelector('a'); if (a) a.focus(); } });
+  pMenu.addEventListener('keydown', e => { if (e.key === 'Escape') { pmClose(0); hTitle.focus(); } });
+  hTitle.addEventListener('mouseenter', pmOpen);
+  hTitle.addEventListener('mouseleave', () => pmClose());
+  pMenu.addEventListener('mouseenter', () => clearTimeout(pmTimer));
+  pMenu.addEventListener('mouseleave', () => pmClose());
+  hTitle.addEventListener('click', () => { // touch screens: tap to open / close (a tap also fires mouseenter, so ignore the click that comes right after it)
+    if (pMenu.classList.contains('open')) { if (Date.now() - pmOpenedAt > 400) pmClose(0); } else pmOpen();
+  });
+  pMenu.addEventListener('click', e => { if (e.target.closest('a')) pmClose(0); });
+  document.addEventListener('click', e => { if (!e.target.closest('#pMenu, #hTitle')) pmClose(0); });
+  addEventListener('hashchange', () => pmClose(0));
+  addEventListener('scroll', () => { if (pMenu.classList.contains('open')) pmPlace(); }, { passive: true });
+  // (18/12) desktop home: while "pillows" / "index" of the opening screen are below the header, header 1 hides friday / pillows / index
+  { const intro = () => { const b = document.body, w = document.querySelector('#homeIntro > a'), h = document.getElementById('hTitle');
+      const on = b.classList.contains('on-home') && innerWidth > 600 && w && h && w.getBoundingClientRect().top > h.getBoundingClientRect().bottom;
+      b.classList.toggle('intro-on', !!on); b.classList.toggle('hint-off', scrollY > 0); };
+    addEventListener('scroll', intro, { passive: true }); addEventListener('resize', intro); addEventListener('hashchange', () => requestAnimationFrame(intro)); requestAnimationFrame(intro); setTimeout(intro, 300); }
+  // (18/12) desktop project end, like mobile: the photos and the big icon stay where they are; the wide strip passes over them, and below its bottom edge they are cut away (white)
+  { const cut = () => { const pj = document.querySelector('.pj.on'); if (!pj) return; const st = pj.querySelector(`.pj-pats > div:nth-child(${innerWidth > 1024 ? 12 : innerWidth > 600 ? 5 : 1})`); // tablet and mobile too (18/12)
+      const on = st && getComputedStyle(st).display !== 'none', edge = on ? st.getBoundingClientRect().bottom : Infinity;
+      pj.querySelectorAll('.pj-stick').forEach(el => { const r = el.getBoundingClientRect(), k = Math.max(0, Math.min(r.height, r.bottom - edge));
+        el.style.clipPath = k > 0 ? `inset(0 0 ${k}px 0)` : ''; }); };
+    addEventListener('scroll', cut, { passive: true }); addEventListener('resize', cut); addEventListener('hashchange', () => requestAnimationFrame(cut)); }
+
+  // Pages that are not built yet
+  const toast = document.getElementById('toast');
+  let t;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-soon]');
+    if (!a) return;
+    if (document.getElementById('v-' + a.getAttribute('href').slice(1))) return; // page exists now
+    e.preventDefault();
+    toast.textContent = `${a.getAttribute('href').slice(1).replace('-', ' ')} — coming soon`;
+    toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600);
+  });
+</script>
+</body>
+</html>
