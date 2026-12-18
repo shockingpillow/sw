@@ -58,12 +58,11 @@
           "crop": "50% 50%"
         }
       ],
-      "icon_fill": "assets/icon-1-fill.svg",
-      "icon_outline": "assets/icon-1-outline.svg",
-      "pattern": "assets/pattern-1-v.png",
-      "color": "#0a0a0a",
       "cover": "assets/p1-01.webp",
-      "cover_crop": "50% 30%"
+      "cover_crop": "50% 30%",
+      "color": "#d20a2e",
+      "icon_fill": "assets/icon-1-fill.svg",
+      "pattern": "assets/pattern-1-v.png"
     },
     {
       "number": "0.002",
@@ -75,12 +74,11 @@
           "crop": "50% 50%"
         }
       ],
-      "icon_fill": "assets/icon-2-fill.svg",
-      "icon_outline": "assets/icon-2-outline.svg",
-      "pattern": "assets/pattern-2-v.png",
-      "color": "#0a0a0a",
       "cover": "assets/p1-05.webp",
-      "cover_crop": "50% 45%"
+      "cover_crop": "50% 45%",
+      "color": "#0a0a0a",
+      "icon_fill": "assets/icon-2-fill.svg",
+      "pattern": "assets/pattern-2-v.png"
     },
     {
       "number": "0.003",
@@ -92,12 +90,11 @@
           "crop": "50% 50%"
         }
       ],
-      "icon_fill": "assets/icon-3-fill.svg",
-      "icon_outline": "assets/icon-3-outline.svg",
-      "pattern": "assets/pattern-3-v.png",
-      "color": "#0a0a0a",
       "cover": "assets/p1-08.webp",
-      "cover_crop": "50% 35%"
+      "cover_crop": "50% 35%",
+      "color": "#0a0a0a",
+      "icon_fill": "assets/icon-3-fill.svg",
+      "pattern": "assets/pattern-3-v.png"
     },
     {
       "number": "0.004",
@@ -109,12 +106,11 @@
           "crop": "50% 50%"
         }
       ],
-      "icon_fill": "assets/icon-4-fill.svg",
-      "icon_outline": "assets/icon-4-outline.svg",
-      "pattern": "assets/pattern-4-v.png",
-      "color": "#0a0a0a",
       "cover": "assets/p1-10.webp",
-      "cover_crop": "50% 28%"
+      "cover_crop": "50% 28%",
+      "color": "#0a0a0a",
+      "icon_fill": "assets/icon-4-fill.svg",
+      "pattern": "assets/pattern-4-v.png"
     },
     {
       "number": "0.005",
@@ -126,12 +122,11 @@
           "crop": "50% 50%"
         }
       ],
-      "icon_fill": "assets/icon-5-fill.svg",
-      "icon_outline": "assets/icon-5-outline.svg",
-      "pattern": "assets/pattern-5-v.png",
-      "color": "#0a0a0a",
       "cover": "assets/p1-12.webp",
-      "cover_crop": "50% 64%"
+      "cover_crop": "50% 64%",
+      "color": "#0a0a0a",
+      "icon_fill": "assets/icon-5-fill.svg",
+      "pattern": "assets/pattern-5-v.png"
     },
     {
       "number": "0.006",
@@ -143,12 +138,11 @@
           "crop": "50% 50%"
         }
       ],
-      "icon_fill": "assets/icon-6-fill.svg",
-      "icon_outline": "assets/icon-6-outline.svg",
-      "pattern": "assets/pattern-6-v.png",
-      "color": "#0a0a0a",
       "cover": "assets/p1-09.webp",
-      "cover_crop": "50% 22%"
+      "cover_crop": "50% 22%",
+      "color": "#0a0a0a",
+      "icon_fill": "assets/icon-6-fill.svg",
+      "pattern": "assets/pattern-6-v.png"
     },
     {
       "number": "0.007",
@@ -160,12 +154,11 @@
           "crop": "50% 50%"
         }
       ],
-      "icon_fill": "assets/icon-7-fill.svg",
-      "icon_outline": "assets/icon-7-outline.svg",
-      "pattern": "assets/pattern-7-v.png",
-      "color": "#0a0a0a",
       "cover": "assets/p1-02.webp",
-      "cover_crop": "50% 55%"
+      "cover_crop": "50% 55%",
+      "color": "#0a0a0a",
+      "icon_fill": "assets/icon-7-fill.svg",
+      "pattern": "assets/pattern-7-v.png"
     },
     {
       "number": "0.008",
@@ -177,12 +170,11 @@
           "crop": "50% 50%"
         }
       ],
-      "icon_fill": "assets/icon-8-fill.svg",
-      "icon_outline": "assets/icon-8-outline.svg",
-      "pattern": "assets/pattern-8-v.png",
-      "color": "#0a0a0a",
       "cover": "assets/dsc00256.webp",
-      "cover_crop": "50% 50%"
+      "cover_crop": "50% 50%",
+      "color": "#0a0a0a",
+      "icon_fill": "assets/icon-8-fill.svg",
+      "pattern": "assets/pattern-8-v.png"
     }
   ]
 }
