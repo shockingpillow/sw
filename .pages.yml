@@ -1,0 +1,126 @@
+# Pages CMS configuration for the SW site (https://pagescms.org)
+# Each entry below is one section of the admin panel. The site reads these files from content/.
+
+media:
+  input: assets
+  output: assets
+
+content:
+  - name: projects
+    label: Projects
+    type: file
+    path: content/projects.json
+    fields:
+      - name: projects
+        label: Projects (0.001, 0.002 … in this order)
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{number} · {title}'
+        fields:
+          - name: number
+            label: Number (shown in the header, the project menu and the index, e.g. 0.001)
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: text
+            label: Text
+            type: rich-text
+            options:
+              format: html
+          - name: photos
+            label: Photos (they appear in this order while scrolling)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{image}'
+            fields:
+              - name: image
+                label: Photo
+                type: image
+              - name: crop
+                label: Crop on tablet and mobile (only for photos that are not square) — "x% y%", e.g. "30% 50%"; 0% = left/top, 100% = right/bottom
+                type: string
+                default: 50% 50%
+          - name: cover
+            label: Cover image — the 3:2 preview of this project on the pillows page. Leave empty to use the pattern.
+            type: image
+          - name: cover_crop
+            label: Cover crop — which part of the cover shows, "x% y%", e.g. "50% 30%"; 0% = left/top, 100% = right/bottom
+            type: string
+            default: 50% 50%
+          - name: color
+            label: Colour of the project (icons, strip, hover) — hex, e.g. #0a0a0a
+            type: string
+            default: '#0a0a0a'
+            pattern:
+              regex: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$'
+              message: 'A hex colour like #0a0a0a'
+          - name: icon_fill
+            label: Icon (filled) — also the small icon that fills the strip at the end of the project page
+            type: image
+          - name: pattern
+            label: Pattern strip (138 × 1080, transparent background)
+            type: image
+
+  - name: home
+    label: Home texts
+    type: file
+    path: content/home.json
+    fields:
+      - name: desktop
+        label: Desktop and tablet (in page order; keep the number of items)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}: {text}'
+        fields:
+          - name: text
+            label: Text
+            type: rich-text
+            options:
+              format: html
+      - name: mobile
+        label: Mobile (in page order; keep the number of items)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}: {text}'
+        fields:
+          - name: text
+            label: Text
+            type: rich-text
+            options:
+              format: html
+
+  - name: general
+    label: General
+    type: file
+    path: content/general.json
+    fields:
+      - name: header
+        label: Header
+        type: object
+        fields:
+          - { name: logo, label: Logo (top right, e.g. SW), type: string }
+      - name: titles
+        label: Page titles (header, top left; on home the title is the visitor's weekday)
+        type: object
+        fields:
+          - { name: work, label: Pillows (work page), type: string }
+          - { name: index, label: Index, type: string }
+          - { name: contact, label: Contact, type: string }
+      - name: footer
+        label: Header 1 links (pillows · index · contact) and TO TOP
+        type: object
+        fields:
+          - { name: work, label: Pillows (work page), type: string }
+          - { name: index, label: Index, type: string }
+          - { name: contact, label: Contact, type: string }
+          - { name: to_top, label: To top, type: string }
