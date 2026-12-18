@@ -60,7 +60,7 @@
       ],
       "cover": "assets/p1-01.webp",
       "cover_crop": "50% 30%",
-      "color": "#d20a2e",
+      "color": "#0a0a0a",
       "icon_fill": "assets/icon-1-fill.svg",
       "pattern": "assets/pattern-1-v.png"
     },
